@@ -1,0 +1,38 @@
+.pager {
+  --repel-align: flex-start;
+  --repel-space: var(--space-stack);
+
+  composes: repel from global;
+  align-self: start;
+  inline-size: 100%;
+  max-inline-size: var(--width-prose);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--surface-raised);
+}
+
+/* Only the title underlines on hover and focus, so turn off the base link's */
+.link {
+  --stack-space: var(--space-1);
+  --text-color-anchor: var(--text-primary);
+  --text-accent-hover: var(--text-primary);
+  --text-decoration: none;
+  --text-decoration-line-hover: none;
+
+  composes: stack from global;
+
+  &:hover .title,
+  &:focus-visible .title {
+    text-decoration-line: underline;
+  }
+}
+
+.next {
+  composes: link;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.title {
+  text-underline-offset: 0.1875em;
+}

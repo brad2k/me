@@ -6,17 +6,22 @@ import Avatar from "../assets/brad-azevedo.jpg";
 interface Props {
   pageDescription: string;
   pageTitle?: string;
+  noindex?: boolean;
 }
 
-const { pageDescription, pageTitle } = Astro.props;
+const { pageDescription, pageTitle, noindex } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site);
+const ogImage = new URL(OgImage.src, Astro.site).href;
+
+// Person schema describes the site owner; only the home and About pages need it.
+const showPersonSchema = ["/", "/about/"].includes(canonical.pathname);
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Brad Azevedo",
-  jobTitle: "Front-End/Design Engineer",
+  jobTitle: "Front-end/Design Engineer",
   url: "https://www.bradazevedo.com/",
   image: new URL(Avatar.src, Astro.site).href,
   description:
@@ -70,14 +75,15 @@ const personSchema = {
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width" />
   <meta name="color-scheme" content="light dark" />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonical} />
   <meta name="generator" content={Astro.generator} />
 
-  <Font cssVariable="--font-Fraunces" />
-  <Font cssVariable="--font-Fira" />
+  <Font cssVariable="--font-Fraunces" preload />
+  <Font cssVariable="--font-Recursive" preload />
 
   <slot name="head" />
 
@@ -87,19 +93,26 @@ const personSchema = {
 
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
+  <meta property="og:site_name" content="Brad Azevedo" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:image" content={OgImage.src} />
+  <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="600" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="sitemap" href="/sitemap-index.xml" />
 
-  <script
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(personSchema)}
-  />
+  {
+    showPersonSchema && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(personSchema)}
+      />
+    )
+  }
 </head>

@@ -1,0 +1,26 @@
+---
+import Stripes from "../components/ui/Stripes";
+import type { Props as LayoutProps } from "../layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
+import styles from "./LandingPage.module.css";
+
+interface Props extends LayoutProps {}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<Layout class:list={["prose", className]} {...rest}>
+  <slot name="head" slot="head" />
+  <header class={styles.header}>
+    <div class={styles.headerContent}>
+      <slot name="header" />
+    </div>
+    <figure class={styles.heroImage}>
+      <slot name="image" />
+    </figure>
+  </header>
+
+  <Stripes />
+
+  <slot />
+</Layout>

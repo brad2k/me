@@ -1,0 +1,145 @@
+---
+title: Workbench
+eyebrow: Gusto
+years: "2019–2022"
+summary: Gusto’s design system, and the docs site I built for it.
+order: 1
+hero:
+  src: ../../assets/projects/workbench-home.png
+  alt: "Workbench homepage"
+  caption: "The Workbench documentation homepage, ca. 2021"
+titleSuffix: Gusto’s design system case study
+description: How I helped build Gusto’s design system and owned its documentation site, from architecture and writing to the build.
+card:
+  {
+    src: ../../assets/projects/workbench-logo-600x450.png,
+    alt: "Workbench logo",
+  }
+facts:
+  - { label: Role, value: "Design Systems Engineer" }
+  - { label: Team, value: "Varied from four to eight people" }
+  - { label: Stack, value: "React, TypeScript, Gatsby, Storybook, Figma" }
+  - { label: Status, value: "Internal; no longer public" }
+---
+
+import iconbutton from "../../assets/projects/workbench-icon-button.png";
+import anatomy from "../../assets/projects/workbench-anatomy.png";
+import components from "../../assets/projects/workbench-components.webp";
+import gettingStarted from "../../assets/projects/workbench-getting-started.png";
+
+## The brief
+
+I joined Gusto as the first engineer on a new Design Systems team started by two senior product designers. Our first task was a brand refresh of an app built on a Frankenstein UI library that had long outgrown its purpose.
+
+Once the dust settled, a second engineer joined, and the team turned to the bigger task: building a design system, and the team to support it, from the ground up. We inherited a fragmented and unwieldy component library, but there was no documentation and no process for any of it, so we started from zero.
+
+## The audience
+
+Workbench served about 500 designers and engineers at a company of roughly a thousand. Engineering at Gusto was entirely full-stack, so interest in the front end varied a lot, and nobody owned it as a whole. Product teams also worked in their own corners of the app, often unaware of what other teams were building. Our design system had to do more than supply components: it needed to unify disparate experiences throughout the app.
+
+## What Workbench was
+
+Four pillars, built by a small team over about three years.
+
+<CardGrid>
+  <Card title="Figma UI kit">
+    Foundational tokens for color, type, and spacing, plus components that
+    mirrored the React API.
+  </Card>
+  <Card title="Component library">
+    React and TypeScript, built in Storybook and shipped as a versioned npm
+    package.
+  </Card>
+  <Card title="Documentation site">
+    A curated source of truth for engineers, designers, and product managers.
+  </Card>
+  <Card title="Enablement">
+    Office hours, a Slack channel, onboarding classes, a contribution model, and
+    a newsletter.
+  </Card>
+</CardGrid>
+
+## What I owned, and what I didn’t
+
+<LabelList
+  items={[
+    {
+      label: "Owned",
+      value:
+        "The documentation site: its architecture, most of the writing, much of the page design, and the build. I also wrote the team newsletter, helped run office hours, and, with another engineer on the team, swapped old components for Workbench ones across the app to get the migration moving.",
+    },
+    {
+      label: "Shared",
+      value:
+        "Component design and API, decided together as a team. The designers owned the Figma UI kit, and engineering worked closely with them to keep it in step with the React components and the docs.",
+    },
+  ]}
+/>
+
+## The component library
+
+The heart of Workbench was a React component library written in TypeScript, developed in Storybook, and published as an internal npm package. It pulled design tokens from the Figma UI kit through Tokens Studio and shipped a library of SVG icons and illustrations alongside the components. I built a handful of components myself. The rest were shaped by the whole team, and the system was better for the inclusion of diverse perspectives.
+
+<Figure
+  src={components}
+  alt="Collage showcasing various Workbench components"
+  caption="A sampling of Workbench components"
+/>
+
+## The docs site
+
+The docs site was my main contribution, and the part I’m proudest of. The goal was documentation anyone could understand, whether they were an engineer, designer, or product manager, so teams could adopt the system without waiting on our small team for help.
+
+The homepage was organized by audience. Every component page had separate usage and implementation tabs, for design and engineering, plus anatomy diagrams, prop tables, code examples, accessibility notes, and testing snippets. Beyond components, the site had searchable icon and illustration libraries, guidelines for accessibility and content writing, and a roadmap pulled straight from our Airtable tracker, so anyone could see where each component stood.
+
+<Figure
+  src={iconbutton}
+  alt="Left: the top of the IconButton page, with a component description and example usage. Right: IconButton variants (ghost, filled, disabled) with explanations."
+  caption="Sections of the IconButton documentation"
+/>
+
+<Figure
+  src={anatomy}
+  alt="Anatomy diagram labeling each part of a Workbench form field"
+  caption="Anatomy diagrams, like this one for form fields, gave design and engineering a shared vocabulary."
+/>
+
+## Judgment calls
+
+A few lessons the system taught us, mostly by watching what people actually did with it.
+
+### Keep it flexible
+
+Rigid systems push teams to build their own thing, so we favored composition: sub-components left room for whatever content a team needed, and required props were saved for what couldn’t be optional, like accessible labels and semantic headings. Flexibility kept teams inside the system instead of working around it, and the required props were the guardrails.
+
+### Put guidance where the decision gets made
+
+Our dos and don’ts lived on their own pages, and nobody read them. I moved them onto every component page, split usage from implementation into tabs, and linked to Figma and Storybook at the top. A guideline people actually see gets followed, and one that explains its reasoning gets respected instead of questioned.
+
+### Docs move with the code
+
+Documentation that stands still goes stale, and stale docs lose trust fast, so docs were part of the definition of done: every new component or update ran through a checklist, and updating the docs was part of it. Everything else pointed back to the site, too: Slack answers, newsletter highlights, release notes, and onboarding. When the same question came up twice, I updated the docs.
+
+Today, I’d automate that checklist. The prop tables, examples, and status could be generated straight from the code, and AI could compare each page against the component’s current state to catch drift before anything ships.
+
+<Figure
+  src={gettingStarted}
+  alt="The Getting Started landing page for designers, featuring a Loom video"
+  caption="“Getting started” videos helped onboard new users to the system."
+/>
+
+## How we knew it was working
+
+I kept an eye on a feedback widget on every page, site analytics, repeat questions in Slack, a component usage dashboard, and sentiment surveys, then updated the docs accordingly. Measuring a design system is notoriously difficult, but you’re probably headed in the right direction if you watch, adapt, and watch again.
+
+The clearest sign came later. The team that started with no system and no process grew to about eight people, with a real roadmap, a contribution model, and a product the company relied on. By the time I left, Workbench and the team behind it were so built into how product and engineering worked that almost every new feature started from the system. Only the truly custom work didn’t.
+
+## What I’d do differently
+
+### Go slower
+
+Add new things beside old ones, remove nothing until I’m confident, and announce deprecations well in advance. Breaking things erodes trust in the system.
+
+### Name colors by purpose
+
+Workbench colors had names like <code>Salt-700</code> and <code>Guava-500</code>, which describe the raw palette, not the role. A semantic token layer from day one would have made the next rebrand a whole lot easier.

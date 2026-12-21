@@ -1,0 +1,22 @@
+.figure {
+  --flow-space: var(--space-block);
+
+  composes: flow from global;
+  /* Overrides the reset's fit-content, which collapses before the image loads */
+  inline-size: auto;
+  max-inline-size: 50rem;
+  margin-inline: 0;
+}
+
+.figcaption {
+  --flow-space: var(--space-2);
+}
+
+.narrow {
+  max-inline-size: var(--width-prose);
+}
+
+.image {
+  inline-size: 100%;
+  border-radius: var(--radius-lg);
+}

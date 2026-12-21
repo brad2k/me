@@ -1,0 +1,88 @@
+.footer {
+  composes: mono-md full-bleed from global;
+  background-color: var(--surface-footer);
+  color: var(--text-footer);
+}
+
+.footerWrap {
+  composes: wrapper repel from global;
+  padding-block: var(--page-block);
+}
+
+.footerLogo {
+  composes: heading-3 from global;
+  color: var(--text-footer-accent);
+}
+
+.footerLeft {
+  --flow-space: var(--space-stack);
+  composes: flow from global;
+}
+
+.footerRight {
+  --text-decoration: none;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--page-block);
+}
+
+.footerTag {
+  max-width: 24rem;
+}
+
+.heading {
+  composes: mono-label from global;
+  color: var(--text-footer-accent);
+  grid-row: 1 / 2;
+}
+
+.links {
+  --flow-space: var(--space-1);
+
+  a {
+    color: var(--text-footer);
+  }
+}
+
+.buildDate {
+  color: var(--text-footer-muted);
+}
+
+.sunWrapper {
+  composes: wrapper from global;
+  height: 125px;
+  position: relative;
+  overflow: hidden;
+  padding-block-start: var(--page-block);
+}
+
+.sun {
+  height: 150px;
+  aspect-ratio: 1;
+  border-radius: 150px;
+  position: absolute;
+  right: 3rem;
+
+  /* 
+  Stripe heights:
+  25px
+  5px gap
+  20px
+  5px gap
+  15px
+  5px gap
+  10px
+  */
+
+  background: linear-gradient(
+    var(--color-mustard) 0 25px,
+    transparent 0 30px,
+    var(--color-marigold) 0 50px,
+    transparent 0 55px,
+    var(--color-orange) 0 70px,
+    transparent 0 75px,
+    var(--color-red) 0 85px,
+    transparent 0 100%
+  );
+}

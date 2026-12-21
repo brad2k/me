@@ -1,0 +1,82 @@
+---
+title: The Beeline
+eyebrow: Side project
+years: "2025"
+summary: My favorite road bike routes out of San Francisco.
+order: 4
+url: https://thebeeline.bike/
+hero:
+  src: ../../assets/projects/beeline-home.png
+  alt: "The Beeline homepage, with a newspaper-style masthead, region filters, and a grid of route cards showing distance, elevation, difficulty, and a map thumbnail"
+  caption: "The homepage is the routes, filterable by region."
+titleSuffix: a road cycling routes case study
+description: How I designed and built The Beeline, a road cycling site for routes out of San Francisco, with Next.js, Sanity, and an OKLCH color palette.
+card:
+  {
+    src: ../../assets/projects/beeline-logo-600x450.png,
+    alt: "The Beeline logo",
+  }
+facts:
+  - { label: Role, value: "Designer and developer" }
+  - { label: Stack, value: "Next.js, React, Sanity" }
+  - { label: Status, value: "Live" }
+draft: false
+---
+
+import route from "../../assets/projects/beeline-route.png";
+
+## What it is
+
+I ride a lot, and I got tired of digging through Strava’s menus on a tiny phone screen to find inspiration for the day’s ride. The Beeline puts my favorite rides in one place: San Francisco, the North Bay, and points south, each with distance, climbing, difficulty, and a short description.
+
+It’s also meant as a small community service: a way to help other riders find new routes and get out on the bike.
+
+## How I pick routes
+
+Every route on the site is one I’ve ridden myself. I only include rides with a reasonable amount of bike infrastructure, signage, or other cyclists, because I don’t want to send anyone down streets I don’t know. I call out specific hazards when relevant. Difficulty ratings are my own call, loosely based on distance and climbing.
+
+## How it’s built
+
+I wanted to practice Next.js, so that’s what I chose. In hindsight, it’s a lot of framework for a small site that needs very little JavaScript. It was a good lesson in matching the tool to the job, and part of why I reach for Astro first now.
+
+The routes live in Sanity, which I was using for the first time. It took some work to get running, with help from Claude Code on the data layer, but it means adding a route is easy and doesn’t require a change to the codebase.
+
+I skipped the usual marketing homepage. I couldn’t think of anything to put there that beat the routes themselves, so the homepage is the routes, filterable by region. A “Where to begin?” card links to a primer on riding in San Francisco for newer cyclists.
+
+<Figure
+  src={route}
+  alt="Butterlap route page with difficulty and terrain tags, a short description, and an embedded Strava map with distance, elevation gain, and an elevation profile"
+  caption="Each route page leads with a description, then the Strava embed."
+/>
+
+## The part I’m proud of
+
+The brand. I wanted bold type and bold color, with a masthead that reads like the front page of a newspaper. The bee theme called for black and yellow, but white text on yellow fails contrast, so it took some experimenting to find yellows that looked right and still passed. The whole palette is built in OKLCH, which made that tuning much easier: when a yellow went muddy, I could raise the lightness and nudge the hue without starting over.
+
+The bike in the footer is mine, too: an SVG of my own road bike, drawn with Claude’s help.
+
+## What’s next
+
+<LabelList
+  items={[
+    {
+      label: "Stops and amenities",
+      value:
+        "Coffee, water, and restrooms would make each route far more useful. It means re-riding every route to catalog them, which is, admittedly, not the worst assignment.",
+    },
+    {
+      label: "Real maps",
+      value:
+        "Right now, each route uses a Strava embed. Custom maps would let me mark stops right on the route.",
+    },
+    {
+      label: "A better home for the primer",
+      value:
+        "The beginner content exists, but it isn’t woven into the design well.",
+    },
+    {
+      label: "Analytics",
+      value: "I have no idea who’s using it. It’d be nice to find out.",
+    },
+  ]}
+/>

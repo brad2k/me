@@ -1,0 +1,126 @@
+/*
+  Typography
+  10 styles. A style = size + line height. Weight, color, and case are
+  modifiers (see utilities.css), never new styles.
+
+  Display:  display-lg · heading-1 · heading-2 · heading-3
+  Body:     body-lg · body-md · ui-button
+  Mono:     mono-label · mono-md · mono-meta
+*/
+
+/* Families + axes, set once */
+
+.display-lg,
+.heading-1,
+.heading-2,
+.heading-3 {
+  font-family: var(--font-family-display);
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+}
+
+.body-lg,
+.body-md,
+.ui-button {
+  font-family: var(--font-family-body);
+  font-variation-settings:
+    "MONO" 0,
+    "CASL" 0;
+}
+
+.mono-label,
+.mono-md,
+.mono-meta {
+  font-family: var(--font-family-mono);
+  font-variation-settings:
+    "MONO" 1,
+    "CASL" 0;
+}
+
+/* Each style: just its tokens */
+
+.display-lg {
+  font-weight: var(--typography-display-lg-font-weight);
+  font-size: clamp(
+    var(--font-size-2xl),
+    10cqi,
+    var(--typography-display-lg-font-size)
+  );
+  line-height: var(--typography-display-lg-line-height);
+  letter-spacing: var(--typography-display-lg-letter-spacing);
+}
+
+.heading-1 {
+  font-weight: var(--typography-heading-1-font-weight);
+
+  font-size: clamp(2rem, 1.25rem + 3vw, var(--typography-heading-1-font-size));
+  line-height: var(--typography-heading-1-line-height);
+  letter-spacing: var(--typography-heading-1-letter-spacing);
+}
+
+.heading-2 {
+  font-weight: var(--typography-heading-2-font-weight);
+  font-size: clamp(
+    1.75rem,
+    1.25rem + 1.5vw,
+    var(--typography-heading-2-font-size)
+  );
+  line-height: var(--typography-heading-2-line-height);
+  letter-spacing: var(--typography-heading-2-letter-spacing);
+}
+
+.heading-3 {
+  font-weight: var(--typography-heading-3-font-weight);
+  font-size: clamp(
+    var(--font-size-lg),
+    1.1477rem + 0.4545vw,
+    var(--typography-heading-3-font-size)
+  );
+  line-height: var(--typography-heading-3-line-height);
+  letter-spacing: var(--typography-heading-3-letter-spacing);
+}
+
+.body-lg {
+  font-weight: var(--typography-body-lg-font-weight);
+  font-size: var(--typography-body-lg-font-size);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+
+.body-md {
+  font-weight: var(--typography-body-md-font-weight);
+  font-size: var(--typography-body-md-font-size);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+.ui-button {
+  font-weight: var(--typography-ui-button-font-weight);
+  font-size: var(--typography-ui-button-font-size);
+  line-height: var(--typography-ui-button-line-height);
+  letter-spacing: var(--typography-ui-button-letter-spacing);
+}
+
+.mono-label {
+  font-weight: var(--typography-mono-label-font-weight);
+  font-size: var(--typography-mono-label-font-size);
+  line-height: var(--typography-mono-label-line-height);
+  letter-spacing: var(--typography-mono-label-letter-spacing);
+  text-transform: var(--typography-mono-label-text-case);
+}
+
+.mono-md {
+  font-weight: var(--typography-mono-md-font-weight);
+  font-size: var(--typography-mono-md-font-size);
+  line-height: var(--typography-mono-md-line-height);
+  letter-spacing: var(--typography-mono-md-letter-spacing);
+}
+
+.mono-meta {
+  font-weight: var(--typography-mono-meta-font-weight);
+  font-size: var(--typography-mono-meta-font-size);
+  line-height: var(--typography-mono-meta-line-height);
+  letter-spacing: var(--typography-mono-meta-letter-spacing);
+}

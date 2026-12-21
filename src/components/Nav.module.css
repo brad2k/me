@@ -1,0 +1,59 @@
+.primaryNav {
+  --text-decoration: none;
+  --text-decoration-style-hover: wavy;
+
+  padding-block: var(--space-stack);
+
+  a {
+    --text-color-anchor: var(--text-primary);
+    --text-accent-hover: var(--text-primary);
+
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-touch-target);
+  }
+}
+
+.navLink {
+  --text-decoration-color: var(--text-accent);
+
+  padding-inline: var(--space-2);
+  font-weight: var(--font-weight-regular);
+
+  &:global(.active) {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+  }
+}
+
+.navWrapper {
+  composes: wrapper repel from global;
+}
+
+.navList {
+  composes: cluster mono-md from global;
+}
+
+.logoMark {
+  --text-decoration-line-hover: none;
+
+  composes: heading-2 from global;
+  white-space: nowrap;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--animation-transition-base);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:hover {
+    color: var(--text-secondary);
+  }
+
+  :global(.dot) {
+    top: 0.5rem;
+    position: relative;
+  }
+}

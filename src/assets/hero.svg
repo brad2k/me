@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" aria-hidden="true"
+  viewBox="0 0 560 560">
+  <defs>
+    <clipPath id="a">
+      <rect width="560" height="560" />
+    </clipPath>
+    <clipPath id="b">
+      <circle cx="280" cy="300" r="190" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#a)">
+    <path d="M0 0h560v560H0z" style="fill:var(--hero-sky, #F2E3CF)" />
+    <g style="fill:var(--hero-star, #FAF8F5);fill-opacity:var(--hero-star-opacity, 0)">
+      <circle cx="84" cy="72" r="2.5" />
+      <circle cx="168" cy="118" r="1.8" />
+      <circle cx="56" cy="190" r="1.8" />
+      <circle cx="408" cy="128" r="2.2" />
+      <circle cx="512" cy="214" r="1.8" />
+      <circle cx="300" cy="64" r="1.6" />
+    </g>
+    <g clip-path="url(#b)" style="transform:translateY(var(--hero-sun-offset, 0px))">
+      <path d="M90 110h380v86H90z" style="fill:var(--hero-sun-1, #F2B33D)" />
+      <path d="M90 196h380v40H90z" style="fill:var(--hero-sun-2, #E8932A)" />
+      <path d="M90 242h380v24H90z" style="fill:var(--hero-sun-3, #E06A2C)" />
+      <path d="M90 272h380v28H90z" style="fill:var(--hero-sun-4, #C8432F)" />
+    </g>
+    <path
+      d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+      style="fill:var(--hero-plane, #1E3148)" transform="rotate(52 203.043 515.82)scale(1.6)" />
+    <path d="M0 300h560v260H0z" style="fill:var(--hero-sky, #F2E3CF)" />
+    <path d="M0 300h560v30H0z" style="fill:var(--hero-water-1, #8FCDEB)" />
+    <path d="M0 336h560v32H0z" style="fill:var(--hero-water-2, #5BB3BE)" />
+    <path d="M0 374h560v46H0z" style="fill:var(--hero-water-3, #1D6F7A)" />
+    <path d="M0 426h560v134H0z" style="fill:var(--hero-water-4, #1E3148)" />
+    <path fill="none" stroke-linecap="round" stroke-width="5"
+      d="M512 560c10-40-12-70 3-110 10-25-7-40-1-66" style="stroke:var(--hero-kelp-2, #C98A2B)" />
+    <g style="fill:var(--hero-kelp-2, #C98A2B)">
+      <ellipse cx="527" cy="528" rx="13" ry="5.5" transform="rotate(-30 527 528)" />
+      <ellipse cx="500" cy="500" rx="13" ry="5.5" transform="rotate(30 500 500)" />
+      <ellipse cx="528" cy="462" rx="13" ry="5.5" transform="rotate(-30 528 462)" />
+      <ellipse cx="502" cy="428" rx="13" ry="5.5" transform="rotate(30 502 428)" />
+      <ellipse cx="524" cy="394" rx="12" ry="5" transform="rotate(-30 524 394)" />
+    </g>
+    <path fill="none" stroke-linecap="round" stroke-width="6"
+      d="M470 560c-15-60 20-110 0-160-15-40 10-70-2-104" style="stroke:var(--hero-kelp-1, #E8932A)" />
+    <g style="fill:var(--hero-kelp-1, #E8932A)">
+      <ellipse cx="484" cy="516" rx="16" ry="6.5" transform="rotate(-30 484 516)" />
+      <ellipse cx="456" cy="482" rx="16" ry="6.5" transform="rotate(30 456 482)" />
+      <ellipse cx="492" cy="442" rx="16" ry="6.5" transform="rotate(-30 492 442)" />
+      <ellipse cx="456" cy="404" rx="16" ry="6.5" transform="rotate(30 456 404)" />
+      <ellipse cx="482" cy="364" rx="15" ry="6" transform="rotate(-30 482 364)" />
+      <ellipse cx="458" cy="326" rx="14" ry="5.5" transform="rotate(30 458 326)" />
+    </g>
+    <g style="fill:var(--hero-fish, #F2B33D)">
+      <path
+        d="M346 474c6-6 16-6 22 0-6 6-16 6-22 0m1 0-9-6v12ZM380 486c6-6 16-6 22 0-6 6-16 6-22 0m1 0-9-6v12ZM356 498c6-6 16-6 22 0-6 6-16 6-22 0m1 0-9-6v12Z" />
+    </g>
+    <g transform="rotate(12 256 400)">
+      <path d="M216 292c-36 18-76 58-112 118-6 10 4 16 12 8 34-38 74-73 104-88Z"
+        style="fill:var(--hero-whale, #4E6170)" />
+      <path fill="none" stroke-linecap="round" stroke-width="6" d="M212 322c-30 20-70 58-98 92"
+        style="stroke:var(--hero-whale-belly, #C9D3DA)" />
+      <path d="M262 118c24 12 38 72 44 142s6 160-2 320H196c-4-140 0-240 14-318 12-72 30-134 52-144"
+        style="fill:var(--hero-whale, #4E6170)" />
+      <path d="M256 132c-18 40-32 100-40 160-6 50-10 128-12 288h42c-2-180 0-280 10-448"
+        style="fill:var(--hero-whale-belly, #C9D3DA)" />
+      <g fill="none" stroke-linecap="round" stroke-width="3"
+        style="stroke:var(--hero-whale, #4E6170)">
+        <path d="M251 165c-12 67-23 155-28 415M255 170c-7 66-15 152-20 410" />
+      </g>
+      <path fill="none" stroke-linecap="round" stroke-width="2.5" d="M260 126c-6 64-10 134-12 204"
+        style="stroke:var(--hero-whale-line, #1E3148)" />
+      <circle cx="264" cy="258" r="4" style="fill:var(--hero-whale-line, #1E3148)" />
+      <g style="fill:var(--hero-whale-belly, #C9D3DA)">
+        <circle cx="270" cy="142" r="3" />
+        <circle cx="278" cy="162" r="3" />
+        <circle cx="268" cy="168" r="2.5" />
+        <circle cx="284" cy="186" r="3" />
+        <circle cx="274" cy="194" r="2.5" />
+      </g>
+    </g>
+    <g style="fill:var(--hero-splash, #FAF8F5)">
+      <ellipse cx="196" cy="302" rx="22" ry="6" />
+      <ellipse cx="340" cy="304" rx="20" ry="5" />
+      <circle cx="178" cy="282" r="5" />
+      <circle cx="160" cy="294" r="3.5" />
+      <circle cx="356" cy="282" r="4.5" />
+      <circle cx="372" cy="294" r="3" />
+      <circle cx="196" cy="268" r="3" />
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-width="3" style="stroke:var(--hero-leaf, #5BB3BE)">
+      <path d="M72 514c-4 18-8 34-12 52M118 478c-10 32-26 62-34 88" />
+    </g>
+    <g style="fill:var(--hero-leaf, #5BB3BE)">
+      <ellipse cx="42" cy="520" rx="28" ry="4" transform="rotate(-55 42 520)" />
+      <ellipse cx="104" cy="530" rx="26" ry="3.5" transform="rotate(-70 104 530)" />
+    </g>
+    <g style="fill:var(--hero-poppy, #E06A2C)">
+      <circle cx="62" cy="490" r="15" />
+      <circle cx="82" cy="490" r="15" />
+      <circle cx="62" cy="508" r="14" />
+      <circle cx="82" cy="508" r="14" />
+    </g>
+    <circle cx="72" cy="499" r="5" style="fill:var(--hero-wattle, #F2B33D)" />
+    <g style="fill:var(--hero-wattle, #F2B33D)">
+      <circle cx="118" cy="464" r="5" />
+      <circle cx="128" cy="472" r="4.5" />
+      <circle cx="110" cy="474" r="4.5" />
+      <circle cx="122" cy="484" r="4" />
+      <circle cx="132" cy="460" r="4" />
+      <circle cx="114" cy="454" r="3.5" />
+      <circle cx="134" cy="486" r="3.5" />
+      <circle cx="104" cy="462" r="3.5" />
+    </g>
+  </g>
+</svg>

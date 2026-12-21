@@ -3,24 +3,31 @@ import type { HTMLAttributes } from "astro/types";
 import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
 import Nav from "../components/Nav.astro";
+import styles from "./Layout.module.css";
 import "../styles/imports.css";
 
 export interface Props extends HTMLAttributes<"main"> {
   pageTitle: string;
   pageDescription: string;
+  noindex?: boolean;
 }
 
-const { class: className, pageTitle, pageDescription, ...rest } = Astro.props;
+const { class: className, pageTitle, pageDescription, noindex, ...rest } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-  <Head pageTitle={pageTitle} pageDescription={pageDescription}>
+  <Head
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    noindex={noindex}
+  >
     <slot name="head" slot="head" />
   </Head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Nav />
-    <main class:list={["content-grid", className]} {...rest}>
+    <main class:list={[styles.pageGrid, className]} {...rest}>
       <slot />
     </main>
     <Footer />

@@ -1,181 +1,355 @@
 ---
-import { Image } from "astro:assets";
+import { Mouse, MoveLeft, MoveRight, X } from "@lucide/astro";
+import { getImage, Image } from "astro:assets";
 import avatar from "../assets/brad-azevedo.jpg";
-import Page from "../components/Page.astro";
+import Band from "../components/ui/Band";
+import Eyebrow from "../components/ui/Eyebrow";
+import HeadingGroup from "../components/ui/HeadingGroup";
+import Link from "../components/ui/Link";
+import LandingPage from "../layouts/LandingPage.astro";
+import styles from "./about.module.css";
+import List from "../components/ui/List";
+import ListItem from "../components/ui/ListItem";
+
+import { Picture } from "astro:assets";
+
+// Import every photo in the folder at build time
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/gallery/*.jpg",
+  { eager: true },
+);
+
+const photo = (file: string) => {
+  const image = images[`../assets/gallery/${file}.jpg`];
+  if (!image) throw new Error(`Missing photo: ${file}.jpg`);
+  return image.default;
+};
+
+const photos = [
+  {
+    file: "uluwatu-bali",
+    place: "Uluwatu, Bali",
+    year: 2026,
+    alt: "Balinese temple on a cliff edge above the sea",
+  },
+  {
+    file: "moke-lake-nz",
+    place: "Moke Lake, New Zealand",
+    year: 2017,
+    alt: "Three mountains reflecting against still water under a blue sky",
+  },
+  {
+    file: "kakadu-au",
+    place: "Northern Territory, Australia",
+    year: 2017,
+    alt: "Brad Azevedo standing in front of flat yellow-green grassy plains",
+  },
+  {
+    file: "french-alps",
+    place: "Les Contamines-Montjoie, France",
+    year: 2019,
+    alt: "Rugged Alpine valley of mountains covered in greens and yellow vegetation against a clear blue sky",
+  },
+  {
+    file: "rome-it",
+    place: "Rome, Italy",
+    year: 2024,
+    alt: "Cobblestone street lined with ivy-covered walls and parked cars, leading to a church bell tower",
+  },
+  {
+    file: "dolomites-it",
+    place: "Dolomites, Italy",
+    year: 2024,
+    alt: "Brown cow standing on a green hillside below a small wooden chapel and distant mountains",
+  },
+  {
+    file: "venice-it",
+    place: "Venice, Italy",
+    year: 2024,
+    alt: "Stone footbridge over a green canal between ochre and pink buildings",
+  },
+  {
+    file: "marin-headlands-ca",
+    place: "Marin Headlands, California",
+    year: 2024,
+    alt: "Golden Gate Bridge and the San Francisco skyline seen across the bay from coastal hills",
+  },
+  {
+    file: "over-san-francisco",
+    place: "Over San Francisco",
+    year: 2024,
+    alt: "Wing strut of a small plane above San Francisco’s Sunset District and Ocean Beach",
+  },
+  {
+    file: "joshua-tree-ca",
+    place: "Joshua Tree, California",
+    year: 2025,
+    alt: "Towering orange granite boulders above desert grasses under a cloudy blue sky",
+  },
+  {
+    file: "eugene-or",
+    place: "Eugene, Oregon",
+    year: 2025,
+    alt: "Brad Azevedo wiping the windshield of a white Cessna on an airport ramp",
+  },
+  {
+    file: "east-bay-ca",
+    place: "East Bay, California",
+    year: 2022,
+    alt: "Brad Azevedo smiling in a cycling helmet and sunglasses beside a winding road through green hills",
+  },
+  {
+    file: "franschhoek-za",
+    place: "Franschhoek, South Africa",
+    year: 2015,
+    alt: "Rows of autumn grapevines in front of rugged mountains under a clear sky",
+  },
+  {
+    file: "dachshund",
+    place: "San Francisco, California",
+    year: 2026,
+    alt: "Long-haired red dachshund lying on a rug in front of a glowing fireplace",
+  },
+  {
+    file: "scuba-diving",
+    place: "Cozumel, Mexico",
+    year: 2020,
+    alt: "Two scuba divers silhouetted in deep blue water below the sunlit surface",
+  },
+];
+
+const zooms = await Promise.all(
+  photos.map(({ file }) =>
+    getImage({ src: photo(file), width: 960, format: "webp" }),
+  ),
+);
 ---
 
-<Page
-  pageTitle="About me | Brad Azevedo"
-  pageDescription="A bit about Brad Azevedo, a front-end web developer from San Francisco powered by dachshunds and espresso."
-  class="about"
+<LandingPage
+  pageTitle="About me · Brad Azevedo"
+  pageDescription="A bit about Brad Azevedo, a front-end / design engineer from San Francisco powered by dachshunds and espresso."
 >
-  <header class="header">
-    <h1>About me</h1>
+  <Fragment slot="header">
+    <HeadingGroup class={styles.headerGroupStack}>
+      <Eyebrow>
+        <span>About me</span>
+      </Eyebrow>
 
-    <figure class="figure">
-      <Image
-        src={avatar}
-        alt="Brad Azevedo against a blue background"
-        height={300}
-        width={300}
-        class="avatar"
-        priority
-      />
-      <figcaption class="caption">Beaming in blue</figcaption>
-    </figure>
-  </header>
+      <h1 class="display-lg">Brad Azevedo</h1>
+    </HeadingGroup>
 
-  <hr />
+    <p>
+      Design engineer, UI engineer, or front-end engineer? Why, yes! Whatever
+      the title, my sweet spot is the front of the front end: the space where
+      people actually interact with the web. I work with designers to build
+      interfaces that stay out of the way—simple, usable, and blissfully free of
+      gimmicks. I can’t help but think in design systems and will build one into
+      even the silliest of projects, including this one. These days I’m
+      returning to my design roots and designing most of what I build.
+    </p>
 
-  <h2>Work things</h2>
+    <p>
+      Off the clock, I’m rarely online and probably outside: hiking, cycling,
+      running, scuba diving, or flying small planes. I’m also an avid traveler,
+      a wannabe barista, and a dachshund dad.
+    </p>
+  </Fragment>
 
-  <p>
-    I’m a self-taught front-end developer from San Francisco and have been
-    pushing pixels since 2006 — the era of IE6, floats, and clearfixes.
-  </p>
+  <Fragment slot="image">
+    <Image
+      src={avatar}
+      alt="Brad Azevedo against a blue background"
+      height={600}
+      width={600}
+      class={styles.avatar}
+      priority
+    />
+    <figcaption class={styles.caption}>Beaming in blue</figcaption>
+  </Fragment>
 
-  <p>
-    The “front-end” has annexed much of the development ecosystem. I’ve waded
-    through a lot of it, but I keep coming back to my core interest: <strong
-      >building thoughtful, playful web experiences without gimmicks</strong
-    >.
-  </p>
+  <section class={styles.aboutGrid}>
+    <article class:list={[styles.aboutRight, "stack"]}>
+      <h2 class="heading-3">What I believe</h2>
 
-  <p>
-    Am I a “design engineer,” a “design systems engineer,” a “UI engineer,” or
-    just a “front-end developer”? Yes. Whatever we call it, my sweet spot is in
-    the front of the front-end.
-  </p>
+      <List class={styles.aboutList}>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">01</span>
+          <div>
+            <span>Clarity beats cleverness.</span>
+            <p>In code and design, I favor clarity over cleverness.</p>
+          </div>
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">02</span>
+          <div>
+            <span>If nobody can find the rule, there is no rule.</span>
+            <p>
+              Guidance belongs where the decision gets made, not on a page
+              nobody reads.
+            </p>
+          </div>
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">03</span>
+          <div>
+            <span>Restraint is a feature.</span>
+            <p>
+              Say no to gimmicks, like parallax, scroll-jacking, and animating
+              every item on the page.
+            </p>
+          </div>
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">04</span>
+          <div>
+            <span
+              >Every project deserves a design system. Even the silly ones.</span
+            >
+            <p>Without a system, chaos ensues.</p>
+          </div>
+        </ListItem>
+      </List>
+    </article>
 
-  <p>
-    I love partnering with designers and engineers to think through UX and UI
-    architecture. I can’t help but think in design systems and will build one
-    into even the silliest of projects (like this one).
-  </p>
+    <article class:list={[styles.aboutRight, "stack"]}>
+      <hgroup class="repel">
+        <h2 class="heading-3">Now</h2>
+        <p class="mono-meta text-muted">Updated November 2026</p>
+      </hgroup>
 
-  <p>
-    My design sensibility favors simplicity, performance, and accessibility over
-    bells and whistles (read: parallax, scroll-jacking, gratuitous animations).
-    My coding sensibility is no different, favoring clarity over cleverness.
-  </p>
+      <List class={styles.aboutList}>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">Looking for</span>
+          <span
+            >My next design or front-end engineering role in SF. <Link
+              href="mailto:brad2k@gmail.com">Say hi →</Link
+            ></span
+          >
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">Building</span>
+          <span
+            >v2 of this website, <Link href="https://tails.bradazevedo.com/"
+              >Tails</Link
+            >, a cocktail library, and <Link href="https://thebeeline.bike/"
+              >The Beeline</Link
+            >, a guide to SF bike routes.</span
+          >
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">Flying</span>
+          <span>Working toward my commercial certificate.</span>
+        </ListItem>
+        <ListItem class={styles.aboutListItem}>
+          <span class="mono-label">Next trip</span>
+          <span>London!</span>
+        </ListItem>
+      </List>
+    </article>
+  </section>
 
-  <p>
-    All evidence to the contrary, I love writing, and code is just another form
-    of prose to me. At Gusto, I handled the technical writing for our Design
-    System documentation and authored the team’s company-wide newsletter.
-  </p>
+  <Band class={styles.gallery} aria-labelledby="photos-heading">
+    <h2 class="heading-2" id="photos-heading">Photos</h2>
+    <p>
+      I’m not a photographer and have never owned a “real” camera, but I
+      occasionally capture a nice photo or two.
+    </p>
 
-  <h2>Personal things</h2>
+    <div><MoveLeft /> <Mouse class={styles.mouse} /> <MoveRight /></div>
 
-  <p>
-    I grew up in a small farming community in Northern California and relocated
-    to San Francisco when I quickly discovered — as a child — that farm life was not
-    for me. I’m the first person in my family to graduate from college.
-  </p>
+    <ul
+      class={styles.list}
+      role="list"
+      tabindex="0"
+      aria-labelledby="photos-heading"
+    >
+      {
+        photos.map(({ file, place, year, alt }, i) => (
+          <li>
+            <figure class="stack">
+              <button
+                type="button"
+                class="photo-zoom"
+                data-zoom={zooms[i].src}
+                data-alt={alt}
+                data-caption={`${place} · ${year}`}
+                aria-label={`View larger: ${alt}`}
+              >
+                <Picture
+                  src={photo(file)}
+                  alt={alt}
+                  widths={[240, 480, 960]}
+                  sizes="15rem"
+                  formats={["avif", "webp"]}
+                  alt=""
+                />
+              </button>
+              <figcaption class={styles.galleryCaption}>
+                <span class={styles.count}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class={styles.place}>{place}</span>
+                <span class={styles.year}>{year}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
 
-  <p>
-    I’ve lived here for more than 22 years and have now seen three boom-and-bust
-    cycles.
-  </p>
+    <dialog
+      id="photo-viewer"
+      class={styles.photoViewer}
+      aria-labelledby="photo-viewer-caption"
+    >
+      <figure>
+        <img alt="" width="960" height="1200" />
+        <figcaption class="mono-meta" id="photo-viewer-caption"></figcaption>
+      </figure>
+      <form method="dialog" class={styles.close}>
+        <button class="ui-button" aria-label="Close"><X /></button>
+      </form>
+    </dialog>
+  </Band>
+</LandingPage>
 
-  <p>
-    I work on the web, but I’m not much of an “online” person. I don’t maintain
-    a presence on or follow social media. I prefer to spend my spare time living
-    life off the screen.
-  </p>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#photo-viewer");
+  const img = dialog?.querySelector<HTMLImageElement>("img");
+  const caption = dialog?.querySelector("figcaption");
 
-  <p>
-    I’m passionate about travel and observing other ways of life. I have been
-    fortunate to visit more than 25 countries, to study abroad in Paris, and to
-    spend a couple of years living in Melbourne, Australia. My experiences
-    abroad have informed the way I live my life and taught me that America is
-    not the center of the universe.
-  </p>
+  if (dialog && img && caption) {
+    document
+      .querySelectorAll<HTMLButtonElement>(".photo-zoom")
+      .forEach((button) => {
+        const url = button.dataset.zoom ?? "";
 
-  <p>
-    You’ll typically find me at CrossFit, running, cycling, hiking, or scuba
-    diving. You probably won’t find me on the couch if the sun is shining. I’ve
-    cycled in France, Australia, Spain, South Africa, and Thailand and have
-    biked from San Francisco to Los Angeles twice.
-  </p>
+        // Preload to prevent awkward flashes of the wrong image
+        const preload = () => {
+          new Image().src = url;
+        };
+        button.addEventListener("pointerenter", preload, { once: true });
+        button.addEventListener("focus", preload, { once: true });
 
-  <p>
-    I’m a major aviation geek, an instrument-rated private pilot and — oddly — a
-    certificated ground instructor. I’m also a regular plane spotter at <abbr
-      title="San Francisco International Airport">SFO</abbr
-    >.
-  </p>
+        button.addEventListener("click", async () => {
+          delete img.dataset.loaded; // hide the old photo first
+          img.src = url;
+          img.alt = button.dataset.alt ?? "";
+          caption.textContent = button.dataset.caption ?? "";
+          dialog.showModal();
 
-  <p>
-    In direct contrast to the previous statement, I love the planet and do
-    everything I can to live with a minimal footprint.
-  </p>
-</Page>
+          try {
+            await img.decode(); // wait until the new photo is ready to paint
+          } catch {}
 
-<style>
-  .header {
-    position: relative;
+          // Only reveal it if this is still the photo that's open
+          if (img.src.endsWith(url)) img.dataset.loaded = "";
+        });
+      });
+
+    // Close when clicking the backdrop
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
   }
-
-  .figure {
-    background: var(--color-surface);
-    padding: var(--space-xs);
-    border-radius: calc(var(--radius-tight) + var(--space-xs));
-    margin-block-start: var(--gutter);
-
-    @media (width >= 40rem) {
-      position: absolute;
-      right: 2rem;
-      top: -2rem;
-      transform: rotate(3deg);
-      margin-block-start: 0;
-    }
-  }
-
-  .about {
-    @media (width >= 72rem) {
-      --prose-width: 60%;
-    }
-
-    @media (width >= 84rem) {
-      --prose-width: var(--prose-max-width);
-    }
-  }
-
-  .caption {
-    font-size: var(--font-size-small);
-    margin-top: var(--space-xs);
-    text-align: center;
-
-    @media (width >= 40rem) {
-      display: none;
-    }
-
-    @media (width >= 84rem) {
-      display: block;
-    }
-  }
-
-  .avatar {
-    border-radius: var(--radius-tight);
-    aspect-ratio: 1;
-    transition:
-      width var(--transition-base),
-      height var(--transition-base);
-
-    @media (width >= 40rem) {
-      height: 150px;
-      width: 150px;
-    }
-
-    @media (width >= 72rem) {
-      height: 300px;
-      width: 300px;
-    }
-
-    @media (width >= 84rem) {
-      height: 300px;
-      width: 300px;
-    }
-  }
-</style>
+</script>

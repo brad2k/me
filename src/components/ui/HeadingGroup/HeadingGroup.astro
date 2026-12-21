@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./HeadingGroup.module.css";
+
+interface Props extends HTMLAttributes<"hgroup"> {}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<hgroup {...rest} class:list={[styles.hgroup, className]}>
+  <slot />
+</hgroup>

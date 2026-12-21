@@ -1,0 +1,6 @@
+/* Page grid */
+.pageGrid {
+  composes: page-grid from global;
+
+  padding-block-start: var(--page-block);
+}

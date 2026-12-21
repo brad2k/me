@@ -1,0 +1,120 @@
+---
+import HeroImage from "../../assets/work-hero.svg";
+import ContactBand from "../../components/ContactBand.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import Eyebrow from "../../components/ui/Eyebrow";
+import HeadingGroup from "../../components/ui/HeadingGroup";
+import List from "../../components/ui/List";
+import ListItem from "../../components/ui/ListItem";
+import ProjectStack from "../../components/ui/ProjectStack";
+import LandingPage from "../../layouts/LandingPage.astro";
+import { getSortedProjects } from "../../lib/projects";
+import styles from "./index.module.css";
+
+const projects = await getSortedProjects();
+---
+
+<LandingPage
+  pageTitle="Work · Brad Azevedo"
+  pageDescription="Case studies from Brad Azevedo, a front-end / design engineer in San Francisco: Gusto’s Workbench design system, freelance sites, and a few side projects."
+>
+  <Fragment slot="header">
+    <HeadingGroup class={styles.headerGroupStack}>
+      <Eyebrow>
+        <span>There and back again</span>
+      </Eyebrow>
+
+      <h1 class="display-lg">A journey through design and engineering</h1>
+    </HeadingGroup>
+
+    <p>
+      I began my journey with an interest in architecture and interior design,
+      moved into graphic design, and ultimately landed on the front end, because
+      I think it’s a pretty cool way to bring designs to life. I’ve spent most
+      of my career there, building lightweight interfaces with semantic HTML,
+      CSS, and only as much JavaScript as they need, on everything from
+      editorial and marketing sites to design systems and product UI. These days
+      that work has a new name: design engineering, so I’m heading back that
+      way. See you there!
+    </p>
+  </Fragment>
+
+  <HeroImage class={styles.heroImage} slot="image" />
+
+  <ProjectStack eyebrow="Selected work" heading="Projects">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </ProjectStack>
+
+  <section class={styles.value}>
+    <HeadingGroup class={styles.headerGroupStack}>
+      <Eyebrow>
+        <span>How I help</span>
+      </Eyebrow>
+
+      <h2 class="heading-2">What I bring to the table</h2>
+    </HeadingGroup>
+
+    <List class={styles.workList}>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">Built for real</span>
+        <div>
+          <p>
+            I design with the code in mind and code with the design in mind,
+            which means handling the parts a mockup skips: empty states, errors,
+            edge cases, slow connections, and keyboard users.
+          </p>
+        </div>
+      </ListItem>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">Feedback, not flourish</span>
+        <div>
+          <p>
+            The small moments that tell you something worked: a state change, a
+            hover, a transition that respects reduced motion. Details that
+            confirm, not gratuitous decoration.
+          </p>
+        </div>
+      </ListItem>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">CSS that scales</span>
+        <div>
+          <p>
+            Tokens, cascade layers, container queries, and fluid type, organized
+            so the next person can find things without asking me.
+          </p>
+        </div>
+      </ListItem>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">Systems that last</span>
+        <div>
+          <p>
+            Launch is the easy part. Components, tokens, and docs are what keep
+            quality from eroding one feature at a time.
+          </p>
+        </div>
+      </ListItem>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">Fluent in design and engineering</span>
+        <div>
+          <p>
+            Designers and engineers judge the same work by different rules. I
+            speak the language of both worlds, and I usually know which question
+            to ask before it becomes an issue.
+          </p>
+        </div>
+      </ListItem>
+      <ListItem class={styles.workListItem}>
+        <span class="mono-label">Content first</span>
+        <div>
+          <p>
+            Design should make the content easier to use, never compete with it.
+            I build layouts that hold up whether the real content is one line or
+            a hundred.
+          </p>
+        </div>
+      </ListItem>
+    </List>
+  </section>
+
+  <ContactBand />
+</LandingPage>

@@ -4,21 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # bradazevedo.com — Project Context
 
-Personal portfolio site for Brad Azevedo, front-end engineer based in San Francisco.
-Built with **Astro**, scoped component styles, deployed on **Netlify**.
+Personal portfolio site for Brad Azevedo, a front-end / design engineer based in San Francisco.
+Built with **Astro** (static output), **CSS Modules**, and **MDX** case studies. Deployed on **Netlify** at https://www.bradazevedo.com/.
 
 ---
 
 ## Commands
 
 ```bash
-npm run dev           # Start dev server at localhost:4321
-npm run build         # Build tokens then build for production (output: dist/)
-npm run build:tokens  # Regenerate src/styles/primitives.css from src/tokens/
-npm run preview       # Build tokens then preview production build locally
+npm run dev           # Build tokens, then start the dev server at localhost:4321
+npm run build         # Build tokens, then build for production (output: dist/)
+npm run build:tokens  # Regenerate src/styles/tokens-*.css from src/tokens/
+npm run preview       # Build tokens, then `netlify serve`
+npm run test:a11y     # Production build, then axe-core CLI over dist/
+npx astro check       # Type and template diagnostics (should report 0 errors/warnings/hints)
 ```
 
-No linter or test suite is configured.
+No linter or unit test suite is configured. Node >= 24 is required (`build-tokens.ts` runs directly under Node).
 
 ---
 
@@ -26,148 +28,143 @@ No linter or test suite is configured.
 
 ### Pages
 
-Active pages and their routes:
+| Route | File | Notes |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Home |
+| `/about/` | `src/pages/about.astro` | Story, photo gallery, small client script for the lightbox |
+| `/work/` | `src/pages/work/index.astro` | Project grid, built from the `projects` collection |
+| `/work/[slug]/` | `src/pages/work/[slug].astro` | Case studies, rendered by `ProjectLayout` |
+| `/resume/` | `src/pages/resume.astro` | Data from `src/data/resume.json`; also rendered to `/brad-azevedo-resume.pdf` at build by `astro-pdf` |
+| `/colophon/` | `src/pages/colophon.astro` | How the site is built |
+| `/dev/hosting/` | `src/pages/dev/hosting.astro` | Unlinked explainer; `noindex` and excluded from the sitemap |
+| `/robots.txt` | `src/pages/robots.txt.ts` | Generated; includes a `Content-Signal` line and the sitemap URL |
 
-- `/` — Home (`src/pages/index.astro`)
-- `/about/` — About me (`src/pages/about.astro`)
-- `/now/` — Now page (`src/pages/now.astro`)
-- `/collections/` — Collections (`src/pages/collections.astro`) — podcasts and TV shows, driven by `src/data/podcasts.json` and `src/data/tv.json` via Astro content collections
+Nav (`navItems` in `src/components/Nav.astro`): Work, About, Resume. Home and Colophon are `exclude: "primary"`, so they appear only in the footer's Browse list. `public/_redirects` redirects the legacy `/me/` to `/`.
 
-Nav currently shows: About, Now, Collections (all active).
+The Now and Collections pages (and the podcast/TV collections) have been removed. Don't reintroduce them.
 
-### Layout
+### Layouts
 
-`src/layouts/Layout.astro` is the single shared layout — wraps every page with `<Head>`, `<Nav>`, `<main class="content-grid">`, and `<Footer>`.
+- `src/layouts/Layout.astro` — the single shared shell: `<Head>`, skip link, `<Nav>`, `<main>` on the page grid, `<Footer>`. Props: `pageTitle` and `pageDescription` (both required), `noindex?`, plus any `<main>` attributes.
+- `src/components/Page.astro` — `Layout` plus the `prose` class, for plain text pages.
+- `src/layouts/LandingPage.astro` — `Layout` with a header (`header` and `image` slots), a hero figure, and `Stripes`. Used by Home, About, Work, and Colophon.
+- `src/layouts/ProjectLayout.astro` — case study template: eyebrow, title, summary, fact list, hero figure, MDX body, `ProjectPager`, `ContactBand`. Builds the page title as `Title: titleSuffix · Brad Azevedo`.
 
-`Layout.astro` accepts `pageTitle` and `pageDescription` props (both required).
+### Head and metadata (`src/components/Head.astro`)
 
-### Styling
+Every page gets a canonical URL, description, Open Graph tags (absolute `og:image`, 1200×630, plus `og:site_name`), `twitter:card=summary_large_image`, and the two preloaded fonts. `noindex` adds a robots meta tag. The Person JSON-LD is emitted only on `/` and `/about/`.
 
-**No CSS Modules.** Styles live in scoped `<style>` blocks within `.astro` files. Global styles are imported once in `Layout.astro` via `src/styles/imports.css`.
+Conventions for every new page:
 
-The global CSS is layered:
+- Title: `Page name · Brad Azevedo` (the home page leads with the role instead).
+- Description: one sentence, no more than 160 characters, specific to the page. Never copy another page's.
+- Project pages: set `titleSuffix` and `description` in frontmatter (first person, about 150 characters).
+- Leave `<meta name="viewport" content="width=device-width">` as is.
 
-```
-@layer reset, base, utilities;
+### Components
 
-reset.css             — Eric Meyer-style reset
-shadow-primitives.css — hand-authored shadow tokens (shadows are not built via Style Dictionary)
-primitives.css        — auto-generated by Style Dictionary from src/tokens/ — do not edit directly
-tokens.css            — semantic aliases that reference primitives (--color-bg, --font-display, etc.)
-base.css              — body, a, headings, focus, selection — low-specificity global styles
-utilities.css         — .content-grid, .flow, .prose, .visually-hidden, .subtle
-```
+Folder-per-component under `src/components/ui/<Name>/`, each with `<Name>.astro`, an optional `<Name>.module.css`, and an `index.ts` re-export. Import as `import Link from "../components/ui/Link"`.
 
-**Two-layer token system:** `primitives.css` is auto-generated from DTCG source tokens in `src/tokens/` — run `npm run build:tokens` to regenerate. It defines named raw values (`--color-clay-400: oklch(0.685 0.13 31)`). `tokens.css` is hand-authored and maps semantic names to those primitives (`--color-accent: var(--color-clay-400)`). Always use semantic tokens in component styles; never reference primitives directly, and never edit `primitives.css` by hand.
+UI primitives: `Badge`, `Band`, `Button`, `Card`, `Dot`, `Eyebrow`, `HeadingGroup`, `Link`, `List`, `ListItem`, `ProjectStack`, `Scale`, `Stripes`.
 
-**Dark mode** is active and uses `@media (prefers-color-scheme: dark)` — no JS toggle. Tokens use the CSS `light-dark()` function so each semantic token automatically resolves to its light or dark value. A `data-theme="dark"` attribute on `:root` can also force dark mode. There is no manual toggle in the UI.
+- **Link** adds `aria-current` and an `active` class from the URL, and applies `target="_blank"` and `rel="noopener noreferrer"` to external hrefs.
+- **Eyebrow** is a polymorphic uppercase label (`as`: `h1`–`h6` or `p`, default `p`).
+- **HeadingGroup** renders an `<hgroup>` for eyebrow plus heading pairs.
+- **Band** is a full-width section for calls to action and similar content.
+- `Button` and `HeadingGroup` forward extra attributes (`...rest`) to their root element.
 
-### Fonts
+App-level components in `src/components/`: `Head`, `Nav`, `Footer`, `Page`, `ContactBand`, `ProjectCard`, `ProjectPager`.
 
-Fonts are configured in `astro.config.mjs` via Astro's built-in `fontProviders.google()` and injected in `Head.astro` using `<Font cssVariable="--font-Fraunces" />` / `<Font cssVariable="--font-Fira" />`.
-
-- **Fraunces** (`var(--font-display)`) — display text only: hero headline, headings, the logo mark
-- **Fira Mono** (`var(--font-body)`) — everything else: body copy, nav, labels, captions
-
-Never add manual `<link>` Google Fonts tags — Astro's Font component handles loading and optimization.
+MDX components in `src/components/mdx/` (`Card`, `CardGrid`, `Figure`, `LabelList`, plus `h2`, `h3`, `List`, `ListItem` overrides) are registered in `mdx/index.ts` and passed to `<Content components={mdxComponents} />`, so case studies use them without imports.
 
 ### Content collections
 
-Data-driven content is defined in `src/content.config.ts` using Astro's content collections with the `file()` loader. Collections load from JSON files in `src/data/`:
+One collection, **`projects`**, defined in `src/content.config.ts` with the `glob()` loader over `src/content/projects/*.mdx`. Frontmatter schema: `title`, `eyebrow`, `years` (en dash, e.g. `"2019–2022"`), `summary`, `order`, `card` (`src`, `alt`), `facts`, and optional `hero`, `url`, `titleSuffix`, `description`, `draft` (default false). `src/lib/projects.ts` (`getSortedProjects`) is the single source for the work grid, routes, and pager, and it hides drafts in production builds.
 
-- **`podcasts`** — `src/data/podcasts.json` — schema: `title`, `description`, `image`, `url`, `category`
-- **`tv`** — `src/data/tv.json` — schema: `title`, `image`
+Resume data lives in `src/data/resume.json` (`education`, `timeline`, `skills`) and is imported directly, not through a collection.
 
-Add new entries directly to the JSON files. Adding a new collection type requires a new schema entry in `content.config.ts`.
+### Fonts
 
-### Content grid
+Configured in `astro.config.mjs` with Astro's `fontProviders.google()` and loaded in `Head.astro` through `<Font cssVariable="…" preload />`. Never add manual Google Fonts `<link>` tags.
 
-`<main class="content-grid">` creates a 3-column grid:
-`[full-start] var(--full) [content-start] var(--content) [content-end] var(--full) [full-end]`
+- **Fraunces** (`--font-Fraunces`, weight 700, normal and italic) — display type: headings, hero, logo. Axes: `SOFT` 100, `WONK` 0, optical size.
+- **Recursive** (`--font-Recursive`, variable 400–700) — body and mono text. The `MONO` axis switches voices: `MONO` 0 for body, `MONO` 1 for labels and meta.
 
-All direct children default to the `content` column. Override with `grid-column: full` to break out edge-to-edge.
+`tokens.css` maps these to `--font-family-display`, `--font-family-body`, and `--font-family-mono`. Fira Mono and Epilogue are no longer used.
 
----
+### Styling
 
-## Token build system
+Component styles are CSS Modules, co-located and imported as `styles` (`class={styles.name}`). Pages use `src/pages/<page>.module.css`. A module can pull in a global class with `composes: page-grid from global`.
 
-Primitive tokens are defined in DTCG format (TypeScript) and compiled to `src/styles/primitives.css` by Style Dictionary v5.
-
-**Source files** in `src/tokens/`:
+Global CSS is loaded once by `Layout.astro` through `src/styles/imports.css`, with this layer order:
 
 ```
-color/clay.ts       — clay palette (oklch), used for accent
-color/gray.ts       — gray palette (oklch), used for all neutrals
-animation/          — duration, easing, transition composites
-spacing/spacing.ts  — --space-xs through --space-5xl (clamp() values)
-spacing/borders.ts  — --border-radius-s/m/l
-typography/         — font weights, line heights, type scale (clamp() values)
+@layer reset, tokens, base, typography, compositions, utilities;
 ```
 
-**Build script** `src/build-tokens.ts` runs Style Dictionary v5 with `usesDtcg: true` and the built-in `css` transform group. Output goes to `src/styles/primitives.css`.
+| File | Layer | Purpose |
+| --- | --- | --- |
+| `reset.css` | reset | Reset |
+| `tokens-light.css`, `tokens-dark.css`, `tokens-system-dark.css`, `tokens.css` | tokens | Generated color/space/type tokens plus hand-written fonts, motion, selection, and page gutter variables |
+| `base.css` | base | Low-specificity global element styles (`html`, `a`, headings, `hr`, focus) |
+| `typography.css` | typography | Ten type styles: `display-lg`, `heading-1/2/3`, `body-lg`, `body-md`, `ui-button`, `mono-label`, `mono-md`, `mono-meta`. A style is size plus line height. |
+| `compositions.css` | compositions | Layout primitives: `.stack`, `.cluster`, `.repel`, `.center-xy`, `.auto-grid`, `.prose`, `.wrapper`, `.skip-link`, `.page-grid` |
+| `utilities.css` | utilities | `.visually-hidden`, weight modifiers (`.weight-*`), `.text-muted`, `.text-accent`, `.caps` |
 
-**Shadows** are not built via Style Dictionary — they're hand-authored in `src/styles/shadow-primitives.css` (the SD shadow pipeline converts colors to hex, losing alpha).
+Weight, color, and case are modifiers on a type style, never new styles. Don't invent new sizes.
 
-To add or update a primitive value: edit the relevant `src/tokens/*.ts` file, then run `npm run build:tokens`. Never edit `primitives.css` directly.
+**Page grid:** `<main>` uses `.page-grid`, a three-column grid (`full`, `content`, `full`). Direct children go in the `content` column by default. Add `class="full-bleed"` (or `grid-column: full` in a module) to go edge to edge.
 
----
+### Design tokens
 
-## Design tokens
+Source of truth is `src/tokens/` in DTCG JSON, authored through Tokens Studio from Figma and compiled by Style Dictionary v5:
 
-All tokens in `src/styles/tokens.css`. CSS custom properties on `:root`:
-
-```css
---color-bg, --color-surface, --color-border
---color-muted, --color-text-body, --color-text
---color-accent, --color-accent-on-dark
-
---font-display, --font-body
---font-weight-regular/medium/semibold/bold
-
---font-size-subtle/base/h1–h6   (reference --text-size-step-N from primitives)
-
---gutter              → var(--space-m)
---prose-max-width     → 70ch
+```
+core.json    — primitives: color, font, space, radius, size, typography, width-page
+light.json   — light semantic tokens: surface.*, text.*, action.*, border.*, stripe.*, cover.*, hero.*
+dark.json    — dark overrides of the same names
+$themes.json, $metadata.json — Tokens Studio metadata
 ```
 
-Spacing scale in `primitives.css`: `--space-xs` through `--space-5xl` (fluid `clamp()` values).
-Type scale in `primitives.css`: `--text-size-step-000` through `--text-size-step-10` (fluid `clamp()` values).
-Line heights in `primitives.css`: `--text-line-height-flat/fine/standard/loose`.
+`src/build-tokens.ts` (run by `dev`, `build`, `preview`, and `build:tokens`) writes three files to `src/styles/`:
+
+- `tokens-light.css` — core plus light tokens on `:root`
+- `tokens-system-dark.css` — dark overrides on `:root:not([data-theme="light"])`, loaded behind `@media (prefers-color-scheme: dark)`
+- `tokens-dark.css` — dark overrides on `:root[data-theme="dark"]`, reserved for a future manual toggle
+
+Never edit `tokens-*.css` by hand. Edit `src/tokens/*.json` and rebuild. Sizes in px are converted to rem, except `hero.*` and `radius.pill`.
+
+In components, prefer the semantic tokens (`--surface-page`, `--text-primary`, `--text-accent`, `--action-primary-bg`, `--stripe-1`…) and the type and space tokens. Don't hardcode hex values.
+
+**Dark mode** follows the OS with no JS and no toggle. Don't set `data-theme` from a script unless adding a real toggle, because a fixed attribute overrides the OS preference. Use `light-dark()` for one-off values.
 
 ---
 
-## Logo & wordmark
+## Brand and layout principles
 
-```html
-<a href="/" class="logo-mark">Brad<span class="dot">.</span></a>
-```
+The look is ’70s California retro: flat shapes, color blocks, and stripes, built in CSS and SVG. The home hero illustration is SVG, and `Stripes` and `Dot` carry the sun-stripe motif using the `--stripe-*` and `--hero-*` tokens.
 
-- "Brad" in Fraunces Bold with `font-variation-settings: "SOFT" 0, "WONK" 0`
-- "." in `var(--color-accent)`; on hover the colors invert (text goes accent, dot goes text)
+1. **Type does the work.** Whitespace and weight are the layout tools. No cards with visible borders as a default layout pattern.
+2. **Color comes from tokens only.** Use the semantic tokens. The accent is `--text-accent`. Don't add new colors.
+3. **Dividers are `1px solid` using a border token.** The stripe motif is the only decorative bar, via `Stripes`.
+4. **Nav is minimal.** Logo left, links right.
+5. **Accessibility is a requirement.** Keep the skip link, one `h1` per page, real landmarks, descriptive alt text, visible focus, and `prefers-reduced-motion` guards on transitions.
+6. **Minimal JavaScript.** The footer says "barely any JavaScript". The only client script is the About gallery lightbox.
 
----
+### Logo
 
-## Layout principles
-
-Non-negotiable design decisions:
-
-1. **One accent color, sparingly.** `var(--color-accent)` in: logo period, "currently" labels, link hover. Nowhere else by default.
-2. **Type does the work.** No decorative elements, no cards with borders, no shadows. Whitespace and weight are the layout tools.
-3. **`var(--color-bg)` is always the page background.** No dark outer containers.
-4. **Content width driven by `content-grid`.** Override with `grid-column: full` for edge-to-edge elements.
-5. **Nav is minimal.** Logo left, links right. No underlines by default.
-6. **Dividers are `1px solid var(--color-border)`.** Never full-bleed decorative bars.
-7. **Section labels** ("CURRENTLY", "PREVIOUSLY") use Epilogue Medium, uppercase, `letter-spacing: 0.12em`, accent/muted color respectively.
+`Brad` in Fraunces Bold followed by the `Dot` component (a small sun-striped circle). It lives in `Nav.astro` and links to `/`.
 
 ---
 
-## Voice & copy tone
+## Voice and copy tone
 
 - Warm, direct, slightly witty — not corporate, not overly casual
 - First person, present tense where possible
-- Hero line: **"I build the front of the front-end."**
 - Avoid apologetic or hedging language
-- Oxford commas. Em dashes where appropriate. Proper apostrophes.
+- Oxford commas. Em dashes where appropriate. Curly apostrophes and quotes (’ “ ”), never straight ones, in visible copy and alt text
+- En dashes for ranges (`2019–2022`)
+- Spelling: "website", "front-end" (lowercase mid-sentence, "Front-end" at the start of a title or sentence), "design engineer"
 - The sabbatical (2022–present) is framed as intentional — not a gap to explain
 
 ---
@@ -178,9 +175,9 @@ Non-negotiable design decisions:
 - Sweet spot: UI architecture, design systems, accessibility, performance
 - Most recent role: founding Design Systems Engineer at Gusto (2019–2022)
   - First dedicated front-end engineer in an all-full-stack org
-  - Led brand refresh, co-built Workbench design system, owned the docs site
-- Prior: Jawbone Health, Jawbone, CBS Interactive (GameSpot, Giant Bomb), Gusto
-- Currently based in San Francisco
+  - Led brand refresh, co-built the Workbench design system, owned the docs site
+- Prior: Jawbone Health, Jawbone, CBS Interactive (GameSpot, Giant Bomb)
+- Currently based in San Francisco; looking for design or front-end engineering roles
 - Certificated private pilot, pursuing commercial certificate
 - Partner: James (SF Symphony oboist)
 - Interests: aviation, cycling, nature, travel, finance, the arts, animal conservation
@@ -193,7 +190,7 @@ Figma file: https://www.figma.com/design/mkxAZyBCCGWs6iINaSqdaN
 
 Inspiration:
 
-- https://lai.nz/ — document simplicity, single accent, no ornamentation
+- https://lai.nz/ — document simplicity, no ornamentation
 - https://www.terrygodier.com/ — text-first, personality, near-zero chrome
 
 ---
@@ -202,9 +199,9 @@ Inspiration:
 
 - No CSS frameworks (no Tailwind, no Bootstrap)
 - No JavaScript unless genuinely necessary for interaction
-- No gradients, drop shadows, or decorative background textures
-- No cards with visible borders as a default layout pattern
+- No new gradients, drop shadows, or decorative background textures beyond the existing stripe and sun motif
 - No manual Google Fonts `<link>` tags — use Astro's `Font` component
-- Don't invent new accent colors — there is one: `var(--color-accent)`
-- Don't hardcode hex values in component styles — always use token variables
-- Don't reference primitive tokens (`--color-clay-200`) directly in components — use semantic tokens
+- Don't hardcode hex values in component styles — use token variables
+- Don't edit generated token CSS files (`tokens-*.css`) — regenerate via `npm run build:tokens`
+- Don't copy a page description from another page, or exceed 160 characters
+- Don't reintroduce the Now page or the podcasts/TV collections

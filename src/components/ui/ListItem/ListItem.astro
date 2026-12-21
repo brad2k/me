@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "../List/List.module.css";
+
+interface Props extends HTMLAttributes<"li"> {}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<li class:list={[styles.listItem, className]} {...rest}>
+  <slot />
+</li>

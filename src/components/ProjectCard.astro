@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import styles from "./ProjectCard.module.css";
+import Eyebrow from "./ui/Eyebrow";
+
+interface Props extends HTMLAttributes<"li"> {
+  project: CollectionEntry<"projects">;
+}
+
+const { class: className, project, ...rest } = Astro.props;
+const { title, eyebrow, years, summary, card } = project.data;
+const [startYear, endYear] = years.split("–");
+---
+
+<li {...rest} class:list={[styles.project, className]}>
+  <figure>
+    <Image src={card.src} alt={card.alt} class={styles.image} />
+  </figure>
+  <div class={styles.content}>
+    <h3 class={styles.title}>
+      <a href={`/work/${project.id}/`} class={styles.link}>{title}</a>
+    </h3>
+    <Eyebrow class={styles.eyebrow}>
+      <span>{eyebrow}</span>
+      <span>
+        <time datetime={startYear}>{startYear}</time>
+        {
+          endYear && (
+            <>
+              &ndash;<time datetime={endYear}>{endYear}</time>
+            </>
+          )
+        }
+      </span>
+    </Eyebrow>
+    <p class="body-md">{summary}</p>
+  </div>
+</li>

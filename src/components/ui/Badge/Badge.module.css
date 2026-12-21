@@ -1,0 +1,31 @@
+.badge {
+  --cluster-space: var(--space-2);
+  composes: cluster ui-button from global;
+
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-2);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  width: fit-content;
+
+  &[data-variant="solid"] {
+    background-color: var(--badge-bg, var(--surface-raised));
+  }
+
+  &[data-variant="outline"] {
+    background-color: transparent;
+    border: 1px solid var(--color-stone);
+  }
+
+  :global(.lucide) {
+    stroke: contrast-color(var(--badge-icon-bg, var(--surface-page)));
+  }
+}
+
+.iconContainer {
+  background-color: var(--badge-icon-bg, transparent);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2);
+  height: 1em;
+  aspect-ratio: 1;
+  box-sizing: content-box;
+}

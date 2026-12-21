@@ -1,0 +1,20 @@
+.eyebrow {
+  --sep-width: 3ch;
+  --cluster-space: 0;
+
+  composes: cluster mono-label from global;
+  color: var(--eyebrow-text-color, var(--text-accent));
+  margin-inline-start: calc(-1 * var(--sep-width));
+  clip-path: inset(0 0 0 var(--sep-width));
+
+  & > span {
+    white-space: nowrap;
+
+    &::before {
+      content: "•" / "";
+      display: inline-block;
+      inline-size: var(--sep-width);
+      text-align: center;
+    }
+  }
+}

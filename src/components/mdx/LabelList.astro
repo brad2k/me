@@ -1,0 +1,38 @@
+---
+import Link from "../ui/Link";
+import styles from "./LabelList.module.css";
+import { ExternalLink } from "@lucide/astro";
+
+export interface Item {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<dl class:list={[styles.list, className]}>
+  {
+    items.map(({ label, value, href }) => (
+      <div class={styles.row}>
+        <dt class={styles.label}>{label}</dt>
+        <dd class="mono-md">
+          {href ? (
+            <Link href={href} class="cluster">
+              {value}
+              <ExternalLink />
+            </Link>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

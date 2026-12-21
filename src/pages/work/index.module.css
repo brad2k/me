@@ -1,0 +1,26 @@
+.heroImage {
+  outline-width: 0;
+}
+
+.value {
+  --stack-space: var(--space-block);
+
+  composes: stack from global;
+}
+
+.workList {
+  composes: mono-md from global;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, var(--width-prose));
+
+  @media (width < 460px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workListItem {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  column-gap: calc(var(--space-grid) * 2);
+}

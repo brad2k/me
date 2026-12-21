@@ -1,0 +1,112 @@
+---
+title: James Button Oboe
+eyebrow: Freelance
+years: "2025"
+summary: A home base for San Francisco Symphony oboist James Button.
+order: 3
+url: https://jamesbuttonoboe.com/
+hero:
+  src: ../../assets/projects/jamesbutton-home.png
+  alt: "James Button Oboe homepage, with a photo of James holding his oboe beside a tall window, his name, and the site navigation"
+  caption: "The homepage"
+titleSuffix: an oboist’s website case study
+description: How I designed, built, and launched a website for San Francisco Symphony oboist James Button, including a custom audio player and a CMS he manages himself.
+card:
+  {
+    src: ../../assets/projects/jamesbutton-logo-600x450.png,
+    alt: "James Button Oboe logo",
+  }
+facts:
+  - { label: Role, value: "Designer and developer" }
+  - { label: Client, value: "James Button, San Francisco Symphony" }
+  - {
+      label: Scope,
+      value: "Content strategy, UX, visual design, technical SEO, build, and launch",
+    }
+  - { label: Stack, value: "Astro, Sanity" }
+  - { label: Status, value: "Live and actively driving client referrals" }
+draft: false
+---
+
+import audio from "../../assets/projects/jamesbutton-audio.png";
+import events from "../../assets/projects/jamesbutton-events.png";
+
+## The brief
+
+James Button is Associate Principal Oboe of the San Francisco Symphony. He wanted a home base for everything he does outside it: teaching, audition coaching, and guest performances. It was his first website, so I helped him shape the content, then designed, built, and launched it.
+
+## What’s on the site
+
+<CardGrid>
+  <Card title="Home">
+    His name, his favorite photo, and the look for the whole site.
+  </Card>
+  <Card title="About and coaching">
+    Prose pages on his background and his audition coaching.
+  </Card>
+  <Card title="Listen">
+    Recorded excerpts, played through a custom audio player.
+  </Card>
+  <Card title="Events">
+    Upcoming performances, each shown in its local time zone.
+  </Card>
+</CardGrid>
+
+## One photo sets the look
+
+James didn’t have strong design opinions, so I picked my favorite photo of him and let it drive everything. The palette comes straight from the image, paired with a classical serif for headings and a clean sans for body text. A single strong source made every other choice easier.
+
+## A player built from scratch
+
+The recordings page mattered most to James, and third-party players are heavy and hard to style. So I built a minimal player on the browser’s native audio element, with styles tied directly to its state through ARIA attributes. Native audio is light and accessible out of the box, and styling from ARIA state keeps what you see in sync with what a screen reader hears. Clips live in Sanity, so James can swap them himself.
+
+<Figure
+  src={audio}
+  alt="Audio excerpts page with a list of six pieces beside a player showing the Albinoni Concerto for Two Oboes, with play and restart buttons"
+  caption="The custom audio player"
+/>
+
+Events are managed in Sanity, too, and each one shows its local time zone, since many of his gigs are far from San Francisco. A dark theme built in OKLCH rounds it out: most of the palette comes from adjusting a single lightness value.
+
+<Figure
+  src={events}
+  alt="Special events page with two cards for performances at Hamer Hall in Melbourne, each with a date, time zone, description, and a More Info button"
+  caption="Upcoming events"
+/>
+
+## The result
+
+The site is live and actively driving client referrals, and James manages his own clips and events without needing me.
+
+## Next round of polish
+
+This was one of my earlier projects, and it’s due for a tune-up. Here’s what’s on the list:
+
+<LabelList
+  items={[
+    {
+      label: "Homepage",
+      value:
+        "Give it something to say. Right now it’s a photo and a name, the result of designing before the content was settled. Real content up front should also tame the photo cropping and nav legibility issues I fought across screen sizes.",
+    },
+    {
+      label: "Type scale",
+      value:
+        "Bring it down a step. The oversized headings were a fun experiment, but they’re louder than they need to be.",
+    },
+    {
+      label: "Theme toggle",
+      value:
+        "Rethink it. A single button is confusing, especially on the homepage, where dark mode barely changes anything. I may drop it.",
+    },
+    {
+      label: "Player",
+      value: "Finish it with a timer and a scrubber.",
+    },
+    {
+      label: "View transitions",
+      value:
+        "Reconsider them. They promised an easy win but left me managing state for things that don’t change, like the active nav link. They may not be worth keeping.",
+    },
+  ]}
+/>

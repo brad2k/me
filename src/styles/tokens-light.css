@@ -1,0 +1,204 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-cream: #faf8f5; /** Page ground, day */
+  --color-sand: #f2e3cf; /** Hero sky, day */
+  --color-sand-light: #f2e9de; /** Chips, day */
+  --color-ink: #221814;
+  --color-ink-soft: #3a2e28;
+  --color-umber: #6b5e57; /** Muted text, day — 5.9:1 on cream */
+  --color-night: #14100d; /** Footer */
+  --color-stone: #cfc3ba;
+  --color-rust: #a84a32; /** Accent text on light — 5.4:1 on cream */
+  --color-terracotta: #c4614a; /** Accent text on dark only — fails on cream */
+  --color-coral: #ee8a6e; /** Accent text, dusk — 6.4:1 on twilight */
+  --color-mustard: #f2b33d; /** Shapes only on light */
+  --color-marigold: #e8932a; /** Shapes only on light */
+  --color-orange: #e06a2c; /** Shapes only on light */
+  --color-red: #c8432f;
+  --color-brick: #7e3428;
+  --color-ochre: #c98a2b;
+  --color-ochre-dark: #8e5a2a;
+  --color-amber: #c9772a;
+  --color-sky: #8fcdeb;
+  --color-teal-light: #5bb3be;
+  --color-teal: #1d6f7a;
+  --color-teal-dusk: #4a8f9a;
+  --color-navy: #1e3148;
+  --color-twilight: #1b2238; /** Page ground, dusk */
+  --color-twilight-raised: #28304a;
+  --color-violet: #3a2f5c;
+  --color-lavender: #7a6a9e;
+  --color-periwinkle: #4a5a8e;
+  --color-indigo: #2c3b66;
+  --color-abyss: #141b30;
+  --color-slate: #4e6170;
+  --color-slate-light: #6e7f96;
+  --color-mist: #c9d3da;
+  --color-haze: #c9cfe0;
+  --color-lilac: #c9c3e0;
+  --color-heather: #b8aec4;
+  --font-family-display: Fraunces;
+  --font-family-body: Recursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+  --font-size-2xs: 0.875rem;
+  --font-size-xs: 0.9375rem;
+  --font-size-sm: 1rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 3.25rem;
+  --font-size-4xl: 4.5rem;
+  --font-line-height-none: 1;
+  --font-line-height-snug: 1.05;
+  --font-line-height-heading: 1.15;
+  --font-line-height-ui: 1.4;
+  --font-line-height-normal: 1.5;
+  --font-line-height-relaxed: 1.6;
+  --font-letter-spacing-none: 0em;
+  --font-letter-spacing-tight: -0.01em;
+  --font-letter-spacing-label: 0.08em;
+  --font-text-case-none: none;
+  --font-text-case-upper: uppercase;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --size-touch-target: 3rem;
+  --size-stripe: 0.5rem;
+  --size-stripe-gap: 0.3125rem;
+  --width-page: 75rem;
+  --hero-sun-offset: 0px; /** translateY on the sun group — the sun sets at dusk */
+  --hero-star-opacity: 0;
+  --space-section: var(--space-20);
+  --space-gutter: var(--space-8);
+  --space-block: var(--space-10);
+  --space-grid: var(--space-8);
+  --space-stack: var(--space-4);
+  --space-inline: var(--space-3);
+  --space-inset: var(--space-6); /** Padding inside boxed content: panels, callouts, cards with a background. 24px. */
+  --surface-page: var(--color-cream);
+  --surface-raised: var(--color-sand-light);
+  --surface-band: var(--color-mustard);
+  --surface-footer: var(--color-night);
+  --surface-gallery: var(--color-navy);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-umber);
+  --text-accent: var(--color-rust);
+  --text-on-band: var(--color-ink);
+  --text-footer: var(--color-cream);
+  --text-footer-accent: var(--color-terracotta);
+  --text-footer-muted: var(--color-stone);
+  --text-tertiary: var(--color-teal);
+  --text-on-gallery: var(--color-cream);
+  --text-on-gallery-muted: var(--color-heather);
+  --action-primary-bg: var(--color-navy);
+  --action-primary-text: var(--color-cream);
+  --action-secondary-border: var(--color-navy);
+  --action-secondary-text: var(--color-navy);
+  --action-primary-bg-hover: var(--color-indigo);
+  --action-primary-text-hover: var(--color-cream);
+  --action-secondary-bg-hover: var(--color-sand-light);
+  --action-secondary-text-hover: var(--color-navy);
+  --border-focus: var(--color-teal);
+  --stripe-1: var(--color-mustard);
+  --stripe-2: var(--color-marigold);
+  --stripe-3: var(--color-orange);
+  --stripe-4: var(--color-red);
+  --stripe-5: var(--color-navy);
+  --cover-workbench: var(--color-navy);
+  --cover-lindsay: var(--color-teal);
+  --cover-james: var(--color-orange);
+  --hero-sky: var(--color-sand);
+  --hero-sun-1: var(--color-mustard);
+  --hero-sun-2: var(--color-marigold);
+  --hero-sun-3: var(--color-orange);
+  --hero-sun-4: var(--color-red);
+  --hero-plane: var(--color-navy);
+  --hero-water-1: var(--color-sky);
+  --hero-water-2: var(--color-teal-light);
+  --hero-water-3: var(--color-teal);
+  --hero-water-4: var(--color-navy);
+  --hero-kelp-1: var(--color-marigold);
+  --hero-kelp-2: var(--color-ochre);
+  --hero-fish: var(--color-mustard);
+  --hero-whale: var(--color-slate);
+  --hero-whale-belly: var(--color-mist);
+  --hero-whale-line: var(--color-navy);
+  --hero-splash: var(--color-cream);
+  --hero-poppy: var(--color-orange);
+  --hero-wattle: var(--color-mustard);
+  --hero-leaf: var(--color-teal-light);
+  --hero-star: var(--color-cream);
+  --typography-display-lg-font-family: var(--font-family-display);
+  --typography-display-lg-font-weight: var(--font-weight-bold);
+  --typography-display-lg-font-size: var(--font-size-4xl);
+  --typography-display-lg-line-height: var(--font-line-height-none);
+  --typography-display-lg-letter-spacing: var(--font-letter-spacing-none);
+  --typography-heading-1-font-family: var(--font-family-display);
+  --typography-heading-1-font-weight: var(--font-weight-bold);
+  --typography-heading-1-font-size: var(--font-size-3xl);
+  --typography-heading-1-line-height: var(--font-line-height-snug);
+  --typography-heading-1-letter-spacing: var(--font-letter-spacing-none);
+  --typography-heading-2-font-family: var(--font-family-display);
+  --typography-heading-2-font-weight: var(--font-weight-bold);
+  --typography-heading-2-font-size: var(--font-size-2xl);
+  --typography-heading-2-line-height: var(--font-line-height-heading);
+  --typography-heading-2-letter-spacing: var(--font-letter-spacing-none);
+  --typography-heading-3-font-family: var(--font-family-display);
+  --typography-heading-3-font-weight: var(--font-weight-bold);
+  --typography-heading-3-font-size: var(--font-size-xl);
+  --typography-heading-3-line-height: var(--font-line-height-heading);
+  --typography-heading-3-letter-spacing: var(--font-letter-spacing-none);
+  --typography-body-lg-font-family: var(--font-family-body);
+  --typography-body-lg-font-weight: var(--font-weight-regular);
+  --typography-body-lg-font-size: var(--font-size-lg);
+  --typography-body-lg-line-height: var(--font-line-height-relaxed);
+  --typography-body-lg-letter-spacing: var(--font-letter-spacing-none);
+  --typography-body-md-font-family: var(--font-family-body);
+  --typography-body-md-font-weight: var(--font-weight-regular);
+  --typography-body-md-font-size: var(--font-size-md);
+  --typography-body-md-line-height: var(--font-line-height-normal);
+  --typography-body-md-letter-spacing: var(--font-letter-spacing-none);
+  --typography-ui-button-font-family: var(--font-family-body);
+  --typography-ui-button-font-weight: var(--font-weight-semibold);
+  --typography-ui-button-font-size: var(--font-size-md);
+  --typography-ui-button-line-height: var(--font-line-height-none);
+  --typography-ui-button-letter-spacing: var(--font-letter-spacing-none);
+  --typography-mono-label-font-family: var(--font-family-body);
+  --typography-mono-label-font-weight: var(--font-weight-semibold);
+  --typography-mono-label-font-size: var(--font-size-xs);
+  --typography-mono-label-line-height: var(--font-line-height-ui);
+  --typography-mono-label-letter-spacing: var(--font-letter-spacing-label);
+  --typography-mono-label-text-case: var(--font-text-case-upper);
+  --typography-mono-meta-font-family: var(--font-family-body);
+  --typography-mono-meta-font-weight: var(--font-weight-regular);
+  --typography-mono-meta-font-size: var(--font-size-2xs);
+  --typography-mono-meta-line-height: var(--font-line-height-ui);
+  --typography-mono-meta-letter-spacing: var(--font-letter-spacing-none);
+  --typography-mono-md-font-family: var(--font-family-body);
+  --typography-mono-md-font-weight: var(--font-weight-regular);
+  --typography-mono-md-font-size: var(--font-size-sm);
+  --typography-mono-md-line-height: var(--font-line-height-ui);
+  --typography-mono-md-letter-spacing: var(--font-letter-spacing-none);
+}

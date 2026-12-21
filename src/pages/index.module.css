@@ -1,0 +1,44 @@
+:global(#sun) {
+  transition: transform 1.2s ease;
+}
+
+.poweredBy {
+  composes: cluster from global;
+}
+
+.poweredBySubhead {
+  composes: mono-label from global;
+  color: var(--text-accent);
+}
+
+.poweredByIcon {
+  &[data-icon-variant="comma"] {
+    --badge-icon-bg: var(--color-mustard);
+    text-align: center;
+  }
+
+  &[data-icon-variant="dachshund"] {
+    --badge-icon-bg: var(--color-marigold);
+  }
+
+  &[data-icon-variant="espresso"] {
+    --badge-icon-bg: var(--color-red);
+  }
+
+  &[data-icon-variant="airplane"] {
+    --badge-icon-bg: var(--color-sky);
+  }
+
+  &[data-icon-variant="nature"] {
+    --badge-icon-bg: var(--color-teal);
+  }
+}
+
+.comma {
+  font-family: var(--font-family-display);
+  font-weight: var(--typography-heading-2-font-weight);
+  font-size: var(--typography-heading-2-font-size);
+  display: inline-flex;
+  position: relative;
+  top: calc(80% - 1lh);
+}

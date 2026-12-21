@@ -1,0 +1,22 @@
+[
+  {
+    "id": "day",
+    "name": "Day",
+    "group": "Theme",
+    "selectedTokenSets": {
+      "core": "source",
+      "light": "enabled"
+    },
+    "$figmaVariableReferences": {}
+  },
+  {
+    "id": "dusk",
+    "name": "Dusk",
+    "group": "Theme",
+    "selectedTokenSets": {
+      "core": "source",
+      "dark": "enabled"
+    },
+    "$figmaVariableReferences": {}
+  }
+]

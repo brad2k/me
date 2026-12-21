@@ -1,0 +1,74 @@
+---
+title: Tails
+eyebrow: Side project
+years: "2025"
+summary: My favorite cocktail recipes, minus the ads.
+order: 5
+url: https://tails.bradazevedo.com/
+hero:
+  src: ../../assets/projects/tails-home.png
+  alt: "Tails homepage on a teal background, with the heading “What are you in the mood for?”, spirit filters, and a grid of cocktail photos labeled by spirit"
+  caption: "The homepage, filterable by spirit"
+titleSuffix: a cocktail recipe library case study
+description: How I built Tails, a small cocktail recipe library, with Astro, Keystatic, and an OKLCH color palette, and what I chose not to build.
+card: { src: ../../assets/projects/tails-logo-600x450.png, alt: "Tails logo" }
+facts:
+  - { label: Role, value: "Designer and developer" }
+  - { label: Stack, value: "Astro, Keystatic, Netlify" }
+  - { label: Status, value: "Live" }
+draft: false
+---
+
+import recipe from "../../assets/projects/tails-drink.png";
+
+## What it is
+
+My partner and I have recently been getting more into cocktails, but I found it difficult to keep track of our favorite recipes, and I don’t particularly enjoy the hassle of ads stacking on top of each other. I built Tails to solve the problem: our favorites in one place, gloriously free of clutter, and built to be easily viewed on a phone.
+
+## How it’s built
+
+Tails is built with Astro, and recipes are managed in Keystatic and imported as an Astro content collection. I chose Keystatic to experiment with a lightweight, Git-powered alternative to Sanity, which I used on [The Beeline](/work/the-beeline/) and found a bit heavy—plus it requires React, which I really didn’t need on a content-driven project like this.
+
+The color was an experiment in using bold, saturated color—a trend I’ve seen pop up all over the place. The whole palette comes from one saturated hue, with shades built by adjusting lightness in OKLCH.
+
+<Figure
+  src={recipe}
+  alt="Bubbles and Blooms recipe page with a photo of the drink, a Gin / Vodka tag for its base spirits, a source link, an ingredients list, and numbered steps"
+  caption="A recipe page: photo, ingredients, method"
+/>
+
+## Fit for purpose
+
+For me, the most useful decisions on a project are often about what I choose <em>not</em> to build.
+
+<LabelList
+  items={[
+    {
+      label: "Recipe dialogs",
+      value:
+        "I initially planned for recipes to open in a native dialog with their own URLs. It was clever, and I built it out, but it didn’t improve the user experience and added complexity, so I took it out.",
+    },
+    {
+      label: "Search",
+      value:
+        "I planned a search bar with autocomplete, but when it came down to it, it was a lot to build for fewer than 20 recipes. Besides, especially on a phone, it’s faster and easier to scroll a short list.",
+    },
+  ]}
+/>
+
+## What’s next
+
+<LabelList
+  items={[
+    {
+      label: "A better desktop layout",
+      value:
+        "Tails was designed for phones. On a wide screen, there’s too much empty space, and the cocktail’s hero image is too dominant.",
+    },
+    {
+      label: "More polish overall",
+      value:
+        "Tails is super simple. It works well, but I’d like to add a bit more personality.",
+    },
+  ]}
+/>

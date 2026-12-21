@@ -1,0 +1,60 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root:not([data-theme="light"]) {
+  --hero-sun-offset: 60px; /** translateY on the sun group — the sun sets at dusk */
+  --hero-star-opacity: 0.9;
+  --surface-page: var(--color-twilight);
+  --surface-raised: var(--color-twilight-raised);
+  --surface-band: var(--color-mustard);
+  --surface-footer: var(--color-night);
+  --surface-gallery: var(--color-twilight-raised);
+  --text-primary: var(--color-cream);
+  --text-secondary: var(--color-haze);
+  --text-muted: var(--color-heather);
+  --text-accent: var(--color-coral);
+  --text-on-band: var(--color-ink);
+  --text-footer: var(--color-cream);
+  --text-footer-accent: var(--color-terracotta);
+  --text-footer-muted: var(--color-stone);
+  --text-tertiary: var(--color-teal-light);
+  --action-primary-bg: var(--color-mustard);
+  --action-primary-text: var(--color-ink);
+  --action-secondary-border: var(--color-cream);
+  --action-secondary-text: var(--color-cream);
+  --action-primary-bg-hover: var(--color-marigold);
+  --action-primary-text-hover: var(--color-ink);
+  --action-secondary-bg-hover: var(--color-sand-light);
+  --action-secondary-text-hover: var(--color-navy);
+  --border-focus: var(--color-sky);
+  --stripe-1: var(--color-mustard);
+  --stripe-2: var(--color-marigold);
+  --stripe-3: var(--color-orange);
+  --stripe-4: var(--color-red);
+  --stripe-5: var(--color-teal-light);
+  --cover-workbench: var(--color-navy);
+  --cover-lindsay: var(--color-teal);
+  --cover-james: var(--color-orange);
+  --hero-sky: var(--color-violet);
+  --hero-sun-1: var(--color-orange);
+  --hero-sun-2: var(--color-red);
+  --hero-sun-3: var(--color-rust);
+  --hero-sun-4: var(--color-brick);
+  --hero-plane: var(--color-cream);
+  --hero-water-1: var(--color-lavender);
+  --hero-water-2: var(--color-periwinkle);
+  --hero-water-3: var(--color-indigo);
+  --hero-water-4: var(--color-abyss);
+  --hero-kelp-1: var(--color-amber);
+  --hero-kelp-2: var(--color-ochre-dark);
+  --hero-fish: var(--color-mustard);
+  --hero-whale: var(--color-slate-light);
+  --hero-whale-belly: var(--color-haze);
+  --hero-whale-line: var(--color-abyss);
+  --hero-splash: var(--color-lilac);
+  --hero-poppy: var(--color-orange);
+  --hero-wattle: var(--color-mustard);
+  --hero-leaf: var(--color-teal-dusk);
+  --hero-star: var(--color-cream);
+}

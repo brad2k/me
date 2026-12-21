@@ -1,0 +1,34 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+import Eyebrow from "../Eyebrow";
+import HeadingGroup from "../HeadingGroup";
+import styles from "./ProjectStack.module.css";
+
+type Props<Component extends HTMLTag> = Polymorphic<{
+  as: Component;
+  children: any;
+  eyebrow: string;
+  heading: string;
+}>;
+
+const {
+  as: Component = "article",
+  class: className,
+  eyebrow,
+  heading,
+  ...rest
+} = Astro.props;
+---
+
+<Component class:list={[styles.projectStack, className]} {...rest}>
+  <HeadingGroup>
+    <Eyebrow as="p" class={styles.eyebrowText}>
+      <span set:html={eyebrow} />
+    </Eyebrow>
+    <h2 class="heading-2" set:html={heading} />
+  </HeadingGroup>
+
+  <ul class={styles.projectList}>
+    <slot />
+  </ul>
+</Component>

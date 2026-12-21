@@ -1,0 +1,6 @@
+.hgroup {
+  --stack-space: var(--space-stack);
+
+  composes: stack from global;
+  container-type: inline-size;
+}

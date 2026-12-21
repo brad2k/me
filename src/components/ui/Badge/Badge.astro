@@ -1,0 +1,35 @@
+---
+import styles from "./Badge.module.css";
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Component extends HTMLTag> = Polymorphic<{
+  as: Component;
+  children: any;
+  variant?: "solid" | "outline";
+}>;
+
+const {
+  as: Component = "div",
+  class: className,
+  variant = "solid",
+  ...rest
+} = Astro.props;
+
+const hasIcon = Astro.slots.has("icon");
+---
+
+<Component
+  class:list={[styles.badge, hasIcon && styles.withIcon, className]}
+  {...rest}
+  data-variant={variant}
+>
+  {
+    hasIcon && (
+      <span class={styles.iconContainer}>
+        <slot name="icon" />
+      </span>
+    )
+  }
+
+  <slot />
+</Component>

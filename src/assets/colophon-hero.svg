@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="560" height="560"
+  viewBox="0 0 560 560">
+  <defs>
+    <clipPath id="a">
+      <rect width="560" height="560" rx="28" />
+    </clipPath>
+    <clipPath id="b">
+      <circle cx="280" cy="372" r="132" />
+    </clipPath>
+    <clipPath id="c">
+      <path d="M0 0h210C200 130 110 270 84 330c26 70 76 160 66 230H0Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#a)">
+    <path d="M0 0h560v560H0z" style="fill:var(--hero-sky, #F2E3CF)" />
+    <g clip-path="url(#b)">
+      <path d="M140 236h280v56H140z" style="fill:var(--hero-fish, #F2B33D)" />
+      <path d="M140 300h280v30H140z" style="fill:var(--curtain-orange, #E8932A)" />
+      <path d="M140 338h280v34H140z" style="fill:var(--hero-poppy, #E06A2C)" />
+    </g>
+    <path d="M0 372h560v188H0z" style="fill:var(--hero-plane, #1E3148)" />
+    <path d="M0 372h560v22H0z" style="fill:var(--hero-leaf, #5BB3BE)" />
+    <path d="M0 402h560v18H0z" style="fill:var(--curtain-sea, #1D6F7A)" />
+    <path d="M0 0h210C200 130 110 270 84 330c26 70 76 160 66 230H0Z"
+      style="fill:var(--curtain-fabric, #C8432F)" />
+    <g fill="none" stroke-linecap="round" stroke-width="9" clip-path="url(#c)"
+      style="stroke:var(--hero-poppy, #E06A2C)">
+      <path d="M79.8 0c-3.8 130-38 270-47.9 330 9.9 70 28.9 160 25.1 230" />
+      <path d="M151.2 0c-7.2 130-72 270-90.7 330 18.7 70 54.7 160 47.5 230" />
+    </g>
+    <rect width="98" height="16" x="-6" y="322" rx="8" style="fill:var(--hero-fish, #F2B33D)"
+      transform="rotate(-8 84 330)" />
+    <g transform="matrix(-1 0 0 1 560 0)">
+      <path d="M0 0h210C200 130 110 270 84 330c26 70 76 160 66 230H0Z"
+        style="fill:var(--curtain-fabric, #C8432F)" />
+      <g fill="none" stroke-linecap="round" stroke-width="9" clip-path="url(#c)"
+        style="stroke:var(--hero-poppy, #E06A2C)">
+        <path d="M79.8 0c-3.8 130-38 270-47.9 330 9.9 70 28.9 160 25.1 230" />
+        <path d="M151.2 0c-7.2 130-72 270-90.7 330 18.7 70 54.7 160 47.5 230" />
+      </g>
+      <rect width="98" height="16" x="-6" y="322" rx="8" style="fill:var(--hero-fish, #F2B33D)"
+        transform="rotate(-8 84 330)" />
+    </g>
+  </g>
+</svg>

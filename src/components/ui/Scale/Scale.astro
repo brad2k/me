@@ -1,0 +1,39 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Component extends HTMLTag> = Polymorphic<{
+  as: Component;
+  value: 1 | 2 | 3;
+}>;
+
+const { as: Component = "div", class: className, value, ...rest } = Astro.props;
+---
+
+<Component class:list={["scale", className]} {...rest} aria-hidden="true">
+  <div class:list={["dot", { filled: value >= 1 }]}></div>
+  <div class:list={["dot", { filled: value >= 2 }]}></div>
+  <div class:list={["dot", { filled: value === 3 }]}></div>
+</Component>
+
+<style>
+  .scale {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    gap: var(--space-1);
+  }
+
+  .dot {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--text-accent);
+  }
+
+  .filled {
+    background-color: var(--text-accent);
+    border-color: var(--text-accent);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+</style>

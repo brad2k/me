@@ -1,0 +1,10 @@
+.projectStack {
+  --stack-space: var(--page-block);
+
+  composes: stack from global;
+}
+
+.projectList {
+  --grid-min: 18rem;
+  composes: auto-grid from global;
+}

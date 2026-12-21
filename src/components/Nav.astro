@@ -1,76 +1,54 @@
 ---
-import NavLink from "./NavLink.astro";
+import Link from "./ui/Link";
+import Dot from "./ui/Dot";
+import styles from "./Nav.module.css";
+
+export const navItems = [
+  {
+    href: "/",
+    label: "Home",
+    exclude: "primary",
+  },
+  {
+    href: "/work/",
+    label: "Work",
+  },
+  {
+    href: "/about/",
+    label: "About",
+  },
+  {
+    href: "/resume/",
+    label: "Resume",
+  },
+  {
+    href: "/colophon/",
+    label: "Colophon",
+    exclude: "primary",
+  },
+];
 ---
 
-<header class="primary-header content-grid">
-  <div class="nav-wrapper">
-    <a href="/" class="logo-mark">Brad<span class="dot">.</span></a>
+<header class={styles.primaryNav}>
+  <div class={styles.navWrapper}>
+    <a href="/" class={styles.logoMark} aria-label="Brad Azevedo homepage">
+      Brad<Dot />
+    </a>
 
     <nav aria-label="Primary">
-      <ul class="nav-list">
-        <li>
-          <NavLink to="/about/" label="About" />
-        </li>
-        <li>
-          <NavLink to="/resume/" label="Resume" />
-        </li>
-        <li>
-          <NavLink to="/now/" label="Now" />
-        </li>
-        <!-- <li>
-          <NavLink to="/collections/" label="Collections" />
-        </li> -->
+      <ul class={styles.navList}>
+        {
+          navItems
+            .filter((i) => i.exclude !== "primary")
+            .map((i) => (
+              <li>
+                <Link href={i.href} class={styles.navLink}>
+                  {i.label}
+                </Link>
+              </li>
+            ))
+        }
       </ul>
     </nav>
   </div>
 </header>
-
-<style>
-  .primary-header {
-    --anchor-text-decoration: none;
-
-    padding-block: var(--gutter);
-  }
-
-  .nav-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-m);
-  }
-
-  .nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-m);
-    font-size: var(--font-size-subtle);
-  }
-
-  .logo-mark {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: -0.02em;
-    line-height: var(--leading-flat);
-    white-space: nowrap;
-    transition: transform var(--transition-base);
-
-    &:active {
-      transform: scale(0.95);
-    }
-
-    &:hover {
-      color: var(--color-accent);
-
-      .dot {
-        color: var(--color-text);
-      }
-    }
-  }
-
-  .dot {
-    transition: color var(--transition-base);
-    color: var(--color-accent);
-  }
-</style>

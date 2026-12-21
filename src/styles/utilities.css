@@ -1,103 +1,61 @@
-@layer utilities {
-  /* Content grid */
-  .content-grid {
-    --gap: clamp(1rem, 6vw, 3rem);
-    --full: minmax(var(--gap), 1fr);
-    --content: min(80rem, 100% - var(--gap) * 2);
+/*
+  Visually hidden
+  https://piccalil.li/blog/visually-hidden/
+*/
 
-    display: grid;
-    grid-template-columns:
-      [full-start] var(--full)
-      [content-start] var(--content) [content-end]
-      var(--full) [full-end];
-    align-content: start;
-
-    & > * {
-      grid-column: content;
-    }
-  }
-
-  /* 
-    Flow
-    https://piccalil.li/blog/flow-utility/
-  */
-
-  :where(.flow > * + *):not(hr) {
-    margin-block-start: var(--flow-space, 1em);
-  }
-
-  /* Prose */
-
-  .prose {
-    h1 {
-      max-inline-size: var(--prose-h1-max-width, 20ch);
-    }
-
-    h2 {
-      max-inline-size: var(--prose-h1-max-width, 35ch);
-    }
-
-    h3 {
-      max-inline-size: var(--prose-h1-max-width, 40ch);
-    }
-
-    :is(p, li, dl, figcaption, blockquote) {
-      max-width: var(--prose-width, var(--prose-max-width));
-    }
-  }
-
-  .subtle {
-    font-size: var(--font-size-subtle);
-  }
-
-  /*
-    AUTO GRID
-    More info on the flexible nature: https://piccalil.li/blog/create-a-responsive-grid-layout-with-no-media-queries-using-css-grid/
-    A flexible layout that will create an auto-fill grid with
-    configurable grid item sizes
-
-    CUSTOM PROPERTIES AND CONFIGURATION
-    --gutter (var(--space-l)): This defines the space
-    between each item.
-
-    --grid-min-item-size (16rem): How large each item should be
-    ideally, as a minimum.
-
-    --grid-placement (auto-fill): Set either auto-fit or auto-fill
-    to change how empty grid tracks are handled
-  */
-
-  :where(.grid) {
-    display: grid;
-    grid-template-columns: repeat(
-      var(--grid-placement, auto-fill),
-      minmax(var(--grid-min-item-size, 16rem), 1fr)
-    );
-    gap: var(--gutter, var(--space-l));
-  }
-
-  /* 
-    Visually hidden
-    https://piccalil.li/blog/visually-hidden/
-  */
-
-  .visually-hidden {
-    border: 0;
-    clip: rect(0 0 0 0);
-    height: 0;
-    margin: 0;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-    white-space: nowrap;
-  }
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: auto; /* was 0: a zero-height box can be skipped by some screen readers */
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
 }
 
-/*
-  Prevent viewport scrolling
-*/
+/* Prevent viewport scrolling */
 
 .modal-open {
   overflow: hidden;
+}
+
+/*
+  Type modifiers
+  Change weight or color within a type style. Never size.
+*/
+
+.weight-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.weight-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.weight-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--text-accent);
+}
+
+.caps {
+  text-transform: var(--font-text-case-upper);
+  letter-spacing: var(--font-letter-spacing-label);
+}
+
+.lucide {
+  block-size: 1em;
+  inline-size: 1em;
 }

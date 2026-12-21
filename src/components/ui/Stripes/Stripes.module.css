@@ -1,0 +1,34 @@
+.stripes {
+  --s: var(--size-stripe);
+  --step: calc(var(--size-stripe) + var(--size-stripe-gap));
+
+  composes: full-bleed from global;
+  border-width: 0;
+  margin: 0;
+
+  &[data-variant="primary"] {
+    height: calc(5 * var(--s) + 4 * var(--size-stripe-gap));
+    background: linear-gradient(
+      var(--stripe-1) 0 var(--s),
+      transparent 0 var(--step),
+      var(--stripe-2) 0 calc(var(--step) + var(--s)),
+      transparent 0 calc(2 * var(--step)),
+      var(--stripe-3) 0 calc(2 * var(--step) + var(--s)),
+      transparent 0 calc(3 * var(--step)),
+      var(--stripe-4) 0 calc(3 * var(--step) + var(--s)),
+      transparent 0 calc(4 * var(--step)),
+      var(--stripe-5) 0 100%
+    );
+  }
+
+  &[data-variant="footer"] {
+    height: calc(3 * var(--s) + 2 * var(--size-stripe-gap));
+    background: linear-gradient(
+      var(--color-teal-light) 0 var(--s),
+      transparent 0 var(--step),
+      var(--color-teal) 0 calc(var(--step) + var(--s)),
+      transparent 0 calc(2 * var(--step)),
+      var(--color-periwinkle) 0 100%
+    );
+  }
+}

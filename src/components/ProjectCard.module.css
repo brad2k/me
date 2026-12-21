@@ -1,0 +1,56 @@
+.project {
+  position: relative; /* anchors the stretched link */
+}
+
+.image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 16 / 9;
+}
+
+.eyebrow {
+  --eyebrow-text-color: var(--text-muted);
+
+  order: -1; /* follows the title in the DOM, sits above it visually */
+}
+
+.title {
+  composes: heading-3 from global;
+}
+
+/* One link per card, stretched to cover the whole thing */
+.link {
+  --text-color-anchor: currentColor;
+  --text-accent-hover: currentColor;
+  --text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--border-focus);
+    outline-offset: var(--focus-offset, 0.2lh);
+  }
+}
+
+.company {
+  composes: mono-meta from global;
+  color: var(--text-muted);
+}
+
+.content {
+  --stack-space: var(--space-stack);
+
+  composes: stack from global;
+  padding: var(--page-inset);
+}

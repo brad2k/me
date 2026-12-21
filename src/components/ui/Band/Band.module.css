@@ -1,0 +1,11 @@
+/* Page band */
+.band {
+  composes: full-bleed from global;
+  background-color: var(--band-background, var(--surface-band));
+  padding-block: var(--page-block);
+  color: var(--band-color, var(--text-on-band));
+
+  a {
+    color: currentColor;
+  }
+}

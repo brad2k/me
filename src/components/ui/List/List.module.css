@@ -1,0 +1,11 @@
+.list {
+  border-bottom: 1px solid var(--surface-raised);
+}
+
+.listItem {
+  --stack-space: var(--space-stack);
+
+  composes: stack from global;
+  padding-block: var(--space-stack);
+  border-top: 1px solid var(--surface-raised);
+}

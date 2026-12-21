@@ -1,0 +1,18 @@
+---
+import styles from "./Eyebrow.module.css";
+import type { Polymorphic } from "astro/types";
+
+type ValidHeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
+
+type Props<Component extends ValidHeadingElement> = Polymorphic<{
+  as: Component;
+  children: any;
+}>;
+
+
+const { as: Component = "p", class: className, ...rest } = Astro.props;
+---
+
+<Component class:list={[styles.eyebrow, className]} {...rest}>
+  <slot />
+</Component>

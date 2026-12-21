@@ -2,101 +2,48 @@
   /*
     Theme setup
 
-    - Light by default; will follow system preference
-    - Initializing a theme variable for future use with style queries
-    - Set theme variable based on theme overrides (in the future)
+    Follows the OS by default. Color values come from the generated
+    tokens-*.css files (see imports.css); this only sets the native
+    color-scheme (scrollbars, form controls). Setting data-theme="light"
+    or "dark" on <html> forces a theme.
   */
   color-scheme: light dark;
 
-  --theme: light;
-
-  @media (prefers-color-scheme: dark) {
-    --theme: dark;
-  }
-
-  /* Have data-theme use the variable */
-  &[data-theme] {
-    color-scheme: var(--theme);
-  }
-
   &[data-theme="light"] {
-    --theme: light;
+    color-scheme: light;
   }
 
   &[data-theme="dark"] {
-    --theme: dark;
+    color-scheme: dark;
   }
 
-  /* Token definitions */
-
-  /* Structural spacing & measurements */
-
-  --gutter: var(--space-m);
-  --nav-padding: var(--gutter);
-  --footer-padding: var(--gutter);
-  --prose-max-width: 70ch;
-
-  --radius-tight: var(--border-radius-s);
-  --radius-base: var(--border-radius-s);
-
-  /* Colors */
-
-  --color-accent: light-dark(var(--color-clay-600), var(--color-clay-400));
-  --color-accent-on-dark: var(--color-clay-400);
-
-  --color-bg: light-dark(var(--color-gray-50), var(--color-gray-950));
-  --color-surface: light-dark(var(--color-gray-200), var(--color-gray-800));
-  --color-border: light-dark(var(--color-gray-400), var(--color-gray-700));
-  --color-footer-bg: var(--color-gray-950);
-
-  /* Typography colors */
-
-  --color-text: light-dark(var(--color-gray-900), var(--color-gray-400));
-  --color-link-active: var(--color-accent);
-  --color-footer-text: var(--color-gray-50);
-
-  /* Interaction colors */
-  --focus-color: var(--color-accent);
-  --selection-text-color: light-dark(
-    var(--color-gray-100),
-    var(--color-gray-900)
-  );
-  --selection-background: light-dark(
-    var(--color-gray-900),
-    var(--color-gray-300)
-  );
-  --shadow-base: var(--shadow-light);
-  --shadow-lifted: var(--shadow-dark);
-
   /* Typography */
-  --font-display: var(--font-Fraunces);
-  --font-body: var(--font-Fira);
-  --font-code: var(--font-Fira);
+  --font-family-display: var(--font-Fraunces);
+  --font-family-body: var(--font-Recursive), system-ui, sans-serif;
+  --font-family-mono: var(--font-Recursive), ui-monospace, monospace;
+  --width-prose: 72ch;
 
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semi-bold: 600;
-  --font-weight-bold: 700;
-  --font-weight-black: 900;
+  /* Motion */
+  --animation-transition-base: 200ms ease-in-out;
+  --animation-transition-fade: 500ms ease-in-out;
+  --animation-transition-snappy: 150ms linear;
 
-  --font-size-extra-small: var(--text-size-step-000);
-  --font-size-small: var(--text-size-step-00);
-  --font-size-subtle: var(--text-size-step-0);
-  --font-size-base: var(--text-size-step-0);
-  --font-size-h1: var(--text-size-step-6);
-  --font-size-h2: var(--text-size-step-4);
-  --font-size-h3: var(--text-size-step-3);
-  --font-size-h4: var(--text-size-step-1);
-  --font-size-h5: var(--text-size-step-1);
-  --font-size-h6: var(--text-size-step-1);
+  /* Selection */
+  --selection-text-color: light-dark(var(--color-cream), var(--color-night));
+  --selection-background: light-dark(var(--color-night), var(--color-cream));
 
-  --leading-flat: var(--text-line-height-flat);
-  --leading-fine: var(--text-line-height-fine);
-  --leading-standard: var(--text-line-height-standard);
-  --leading-loose: var(--text-line-height-loose);
-
-  /* Animations */
-  --transition-base: var(--animation-transition-base);
-  --transition-fade: var(--animation-transition-fade);
-  --transition-snappy: var(--animation-transition-snappy);
+  /* UI */
+  --side-border-width: 0.25rem;
+  --page-gutter: clamp(
+    var(--space-6),
+    1.2955rem + 0.9091vw,
+    var(--space-gutter)
+  );
+  --page-section: clamp(
+    var(--space-14),
+    2.8864rem + 2.7273vw,
+    var(--space-section)
+  );
+  --page-block: clamp(var(--space-8), 1.7955rem + 0.9091vw, var(--space-block));
+  --page-inset: clamp(var(--space-4), 0.7955rem + 0.9091vw, var(--space-inset));
 }

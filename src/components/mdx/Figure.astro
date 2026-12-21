@@ -1,0 +1,34 @@
+---
+import { Picture } from "astro:assets";
+import styles from "./Figure.module.css";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+  priority?: boolean;
+}
+
+const { src, alt, caption, wide = true, priority = false } = Astro.props;
+// Matches the .figure cap and approximates --width-prose, for picking an image size
+const maxWidth = wide ? "60rem" : "45rem";
+---
+
+<figure class:list={[styles.figure, { [styles.narrow]: !wide }]}>
+  <Picture
+    src={src}
+    alt={alt}
+    formats={["avif", "webp"]}
+    sizes={`(min-width: ${maxWidth}) ${maxWidth}, 100vw`}
+    priority={priority}
+    class={styles.image}
+  />
+  {
+    caption && (
+      <figcaption class:list={[styles.figcaption, "mono-meta", "text-muted"]}>
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

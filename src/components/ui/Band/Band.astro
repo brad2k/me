@@ -1,0 +1,21 @@
+---
+import styles from "./Band.module.css";
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Component extends HTMLTag> = Polymorphic<{
+  as: Component;
+  children: any;
+  flow?: boolean;
+}>;
+
+const {
+  as: Component = "section",
+  flow = true,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Component class:list={[styles.band, className]} {...rest}>
+  <div class:list={["wrapper", { flow }]}><slot /></div>
+</Component>

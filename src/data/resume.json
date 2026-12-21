@@ -3,125 +3,106 @@
     {
       "highlight": "San Francisco State University",
       "year": "2006",
-      "certification": "Bachelor of Arts in Industrial Design (Visual Communication)",
-      "city": "San Francisco"
+      "certification": "Bachelor of Arts in Industrial Arts (Visual Communication)"
     },
     {
       "highlight": "Private Pilot certificate",
-      "year": "2023—2025",
+      "year": "2023",
       "certification": "Instrument rating, high-performance endorsement"
     },
     {
-      "highlight": "FAA Advanced Ground Instructor",
-      "year": "2026"
-    },
-    {
-      "highlight": "FAA Instrument Ground Instructor",
-      "year": "2026"
-    },
-    {
-      "highlight": "Yoga teacher training",
-      "year": "2020",
-      "certification": "200-hour",
-      "city": "San Francisco"
+      "highlight": "FAA Ground Instructor",
+      "year": "2026",
+      "certification": "Advanced, Instrument"
     }
   ],
   "timeline": [
     {
       "company": "Freelance",
       "title": "Design Engineer",
-      "dates": "2025—present",
+      "startDate": "2025",
+      "endDate": "present",
       "city": "San Francisco",
       "bullets": [
-        "Full-cycle freelance work: design, build, and launch in Astro, Next.js, React, TypeScript, and Sanity CMS.",
-        "Adopted AI-assisted development (Claude Code) as a copilot, not an autopilot — I guide the architecture and review changes."
+        "Design and build websites end to end: UX planning, visual design, build, and launch, using Astro, Next.js, React, TypeScript, and Sanity CMS.",
+        "Use AI-assisted development (Claude Code) as a copilot, not an autopilot—I own the architecture, the UI details, and review every change."
       ],
-      "editorial": "<p>Late 2025, I dove into freelance work — partly to shake off the dust, and partly because I noticed some opportunities to help some folks. The first was a site for James Button of the San Francisco Symphony (live late 2025), followed by another oboist, Lindsay Flowers, currently in development. I’m also in the early design planning phase with Hunny Pot Farms, building a web presence for their new brand. All three are new to the web, so I’m handling the whole thing myself: design, build, launch, content planning, and UX.</p>"
+      "editorial": "<p>In 2025, I started freelancing, partly to shake off the dust and partly because I saw a few people who could use the help. First up was a site for James Button of the San Francisco Symphony, followed by another oboist, Lindsay Flowers. I’m now in early design planning with Hunny Pot Farms on a web presence for their new brand.</p><p>All three are new to the web, so I handle the whole thing: content planning, UX, visual design, the build, and launch.</p>"
     },
     {
       "company": "Sabbatical",
-      "dates": "2023–2025",
+      "startDate": "2023",
+      "endDate": "2025",
       "bullets": [
-        "Recovered from burnout and took some time away from the screen.",
-        "Pursued a lifelong goal to earn my private pilot license, bike from SF to LA, and hiked the Dolomites."
+        "Took some time away from the screen to live life.",
+        "Earned my private pilot certificate (a lifelong goal), biked from SF to LA, and hiked the Dolomites."
       ],
-      "editorial": "<p>I hit a wall in 2022 after several years stretched-thin at Gusto. I took time off intending to do something indulgent for my 40th, and it turned into a lot more than that.</p><p>On a bike ride from San Francisco to Los Angeles, it occurred to me: this was an opportunity to pursue my lifelong dream of learning to fly. So I did. My instrument rating followed, then ground instructor certificates, and I’m now working toward my commercial certificate. So it goes in aviation: one certificate inexorably leads to another, driven by the common trait among pilots to continually improve and expand our skill sets.</p><p>The break gave me room to actually look at my life instead of just reacting to it. I came out the other side with more clarity, and honestly more energy, than I had going in.</p><p>I got back into building on the web in 2025 — new stack, new tools, genuinely excited about the craft again. I started experimenting with AI-assisted development early on and landed on a rule I still use: copilot, not autopilot.</p><p>It’s time to roll up my sleeves and get dirty.</p>"
+      "editorial": "<p>I took some real time off after a few years of being stretched thin at Gusto. It was meant to be a quick reset, but it turned into a lot more.</p><p>On a bike ride from San Francisco to Los Angeles, it occurred to me that this was an opportunity to pursue my lifelong dream of learning to fly. So I did. My instrument rating followed, then ground instructor certificates, and now I’m working toward my commercial certificate. So it goes in aviation: one certificate inexorably leads to another, driven by the common trait among pilots to continually improve and expand our skill sets.</p><p>The break gave me room to actually look at my life instead of just reacting to it. I came out the other side with more clarity, and honestly more energy, than I had going in.</p><p>I came back in 2025 with a new stack, new tools, and more energy for the craft than I’ve had in years. I started building with AI-assisted development early and landed on a rule I still use: copilot, not autopilot.</p><p>It’s time to roll up my sleeves and get dirty.</p>"
     },
     {
       "company": "Gusto",
       "title": "Design Systems Engineer",
-      "dates": "2019–2022",
+      "startDate": "2019",
+      "endDate": "2022",
       "city": "San Francisco",
       "context": "~1,000 employees — HR Tech / Fintech",
       "bullets": [
-        "First engineering hire on Gusto’s Design Systems team (and the company’s first dedicated front-end hire) tasked initially with a company-wide rebrand and cleanup of years of UI drift from a Bootstrap-style utility library that had grown beyond scale.",
-        "Part of the founding team behind Workbench, Gusto’s design system (React, TypeScript, versioned as an internal NPM module, deployed via Buildkite), which grew alongside the team to support roughly 45 designers and 400+ engineers company-wide.",
-        "Owned the extensive Workbench documentation site end-to-end: architecture, the majority of the technical writing, much of the design, and the Gatsby/React/TypeScript build — including Airtable API integrations that surfaced component build status and captured page-level user feedback. Documentation covered usage guidance, code examples, and accessibility notes per component, plus reference pages for brand primitives: color, typography, iconography, and SVG illustrations.",
+        "First engineering hire on Gusto’s Design Systems team (and the company’s first dedicated front-end hire), starting with a company-wide rebrand and a cleanup of years of UI drift.",
+        "Part of the founding team behind Workbench, Gusto’s design system (React, TypeScript, versioned internal npm package), which grew to support roughly 45 designers and 400+ engineers.",
+        "Owned the Workbench documentation site end to end: architecture, most of the writing, much of the page design, and the Gatsby/React/TypeScript build, including Airtable API integrations for component status and page-level feedback.",
+        "Worked with product designers on component APIs and accessibility, from audit and proposal through release.",
         "Drove adoption through office hours, a Slack channel, and a monthly newsletter."
       ],
-      "editorial": "<p>Gusto is an HR platform for small businesses, providing payroll tools, HR management, time tracking, and a platform to sell health benefits and retirement plans.</p><p>I joined the Design Systems team at Gusto as its first engineering hire (and the company’s first dedicated front-end hire), landing right away on a company-wide rebrand — reining in disparate UIs, clearing out deprecated CSS, and untangling a Bootstrap-style utility library that had led to widespread fragmentation. Once that shipped, the team turned collectively toward something bigger: Workbench, a brand-new, full design system, including brand assets, components, patterns, an SVG illustration & icon library written in React and TypeScript, packaged as an internal NPM module, and deployed via Buildkite. The lifecycle of each component began with auditing comparable systems, running proposals past product designers, designing a component API, and building accessibility into the design before the build began.</p><p>I spearheaded and owned the extensive documentation site — a product in and of itself — which went well beyond our primitive Storybook integration to become the source of truth for each component, including usage examples, code samples, accessibility notes, and testing guidance, plus reference pages for brand primitives. I did the majority of the technical writing, much of the page-level design, and built the site itself in Gatsby, React, CSS Modules, and TypeScript, including a feedback mechanism on every page — wired through the Airtable API — to surface exactly where documentation needed work.</p><p>I also wrote the Design Systems Newsletter, and as a team we held open office hours and monitored a Slack channel for anyone with questions about the system. At its peak, the team was about eight people supporting roughly 500 employees across engineering and design.</p>"
-    },
-    {
-      "company": "Jawbone Health",
-      "title": "Senior Front-end Engineer",
-      "dates": "2018–2019",
-      "city": "San Francisco",
-      "context": "~500 employees — Consumer technology",
-      "bullets": [
-        "One of two engineers building the front end for a data-driven wearable-device dashboard (React, Gatsby, Styled Components, Redux)."
-      ],
-      "editorial": "<p>Jawbone changed its name to Jawbone Health when the company shifted focus from audio products to activity trackers, but it was, for all intents and purposes, the same company and team as before.</p><p>The company was developing wearable bands capable of tracking various metrics, from heart rate to steps to sleep. The engineering team was building out the dashboard infrastructure to display and manage all this data, and I was one of two engineers building the front end. We built prototypes using Gatsby and custom implementations of React via Webpack. We leveraged the latest features of ES6, used Styled Components for styling, and used Redux for state management.</p><p>Sadly, the market for such devices was saturated and finances became an issue, so the products were never fully realized.</p>"
+      "editorial": "<p>Gusto is an HR platform for small businesses: payroll, HR management, time tracking, benefits, and retirement plans.</p><p>I joined the Design Systems team as its first engineering hire (and the company’s first dedicated front-end hire) and landed right away on a company-wide rebrand: reining in mismatched UIs, clearing out deprecated CSS, and untangling a utility library that had grown well past its limits. Once that shipped, the team turned to something bigger: Workbench, a full design system with brand assets, components, patterns, and an SVG illustration and icon library, built in React and TypeScript.</p><p>Each component started the same way: audit comparable systems, run a proposal past product designers, design the API, and build accessibility into the design before writing code.</p><p>I spearheaded and owned the documentation site, a product in its own right. It went well beyond Storybook to become the source of truth for every component: usage guidance, code samples, accessibility notes, and testing guidance, plus reference pages for color, typography, iconography, and illustration. I wrote most of it, designed much of it, and built it in Gatsby, React, CSS Modules, and TypeScript, including a feedback widget on every page, wired through the Airtable API, that showed exactly where the docs needed work.</p><p>I also wrote the Design Systems newsletter, and the team held open office hours and ran a Slack channel for questions. At its peak, the team was about eight people supporting roughly 500 designers and engineers.</p>"
     },
     {
       "company": "Jawbone",
       "title": "Senior Front-end Engineer",
-      "dates": "2012–2018",
+      "startDate": "2012",
+      "endDate": "2019",
       "city": "San Francisco",
       "context": "~500 employees — Consumer technology",
       "bullets": [
-        "Primary front-end engineer for jawbone.com; spearheaded the move to responsive, mobile-first design.",
-        "Introduced SCSS and built an in-house CSS framework — my first step toward design systems."
+        "Primary front-end engineer for jawbone.com marketing and product pages; led the move to responsive, mobile-first design.",
+        "Identified repeated UI patterns, proposed shared ones to the design team, and built an in-house SCSS framework: my first design system.",
+        "One of two engineers building the front end for a wearable-data dashboard in React, Gatsby, Styled Components, and Redux."
       ],
-      "editorial": "<p>Jawbone earned its reputation as an innovator in the Bluetooth space, beginning with some of the first Bluetooth headsets on the market and eventually launching the popular Jambox portable Bluetooth speaker. The company’s final act was a move into the wearable space with an activity tracker called UP.</p><p>I began as one of three front-end engineers building various aspects of the website, from marketing and support pages to e-commerce. I eventually came to own most of the marketing pages because I enjoyed the challenge of building user interfaces.</p><p>I spearheaded the move to responsive design and learned a ton about web fonts, image optimization, SEO, and building flexible, performant, mobile-first UIs. Over time, I realized that we were reinventing the wheel far more than necessary, so I began identifying common patterns and proposing new ones to the design team that would promote consistent UIs across browsers and devices (remember: this was an era of severe device fragmentation). This was my entry into what we now call &ldquo;design systems.&rdquo;</p><p>As a product-based company, it was important to structure pages with strong semantic meaning and metadata — not just for humans, but for the bots that aid with product discovery (e.g., Googlebot, Twitter, and Facebook). SEO was just becoming a focus in the industry, so I led the project to ensure SEO standards were met. We also ran experiments with Optimizely to test effectiveness.</p>"
+      "editorial": "<p>Jawbone made some of the first Bluetooth headsets, then the Jambox speaker, then the UP activity tracker. When the company refocused on health wearables, it became Jawbone Health. Same team, new direction.</p><p>I started as one of three front-end engineers covering marketing, support, and e-commerce, and gradually took ownership of most of the marketing pages because building UI was the part I loved. I led the move to responsive design and went deep on web fonts, image optimization, and performant, mobile-first layouts.</p><p>Along the way I noticed we kept rebuilding the same things. So I started cataloging patterns, proposing shared ones to the design team, and building them into a common SCSS framework. That was my way into design systems.</p><p>Because the site sold products, semantic structure and metadata mattered for discovery, so I led the SEO work and ran A/B tests with Optimizely.</p><p>In the Jawbone Health era, I was one of two engineers building the front end for a dashboard of wearable data, prototyped in Gatsby and React with Styled Components and Redux. The market for those devices got crowded, and the product was never fully released.</p>"
     },
     {
       "company": "CBS Interactive",
       "title": "Front-end Engineer",
-      "dates": "2006–2012",
+      "startDate": "2006",
+      "endDate": "2012",
       "city": "San Francisco",
       "context": "1,000+ employees — Media and entertainment",
       "bullets": [
-        "Front-end engineer on GameSpot, Metacritic, Giant Bomb, and GameFAQs — building CMS-driven templates (PHP, Zend, MooTools) at editorial scale.",
-        "Partnered with a backend engineer to ship GameSpot's first mobile site (PHP, Zend, jQuery, Mustache.js) in the pre-responsive “m-dot” era, years before the term “responsive design” existed."
+        "Built CMS-driven templates for content at editorial scale across GameSpot, Metacritic, Giant Bomb, and GameFAQs, and co-built GameSpot’s first mobile site."
       ],
-      "editorial": "<p>CBS Interactive was my first job out of college. Prior to being acquired by CBS, the company was known as CNET. I worked in the “entertainment” division, whose brands included GameSpot, TV.com, GameFAQs, Metacritic, and eventually Giant Bomb.</p><p>My role began with entry-level production work publishing content produced by the editorial team. Over time, my role matured into general front-end work across all properties. Each site featured an enormous amount of written content, photos, and video, so I gained extensive experience building templates fed by a CMS.</p><p>At the time, the stack was based on PHP using Zend templating and MooTools for JavaScript. This was the era of IE6 as well as the release of Firefox and Firebug. Firebug would forever change the way we developed the front end.</p><p>I worked with a back-end engineer to develop the entertainment division’s first mobile site for GameSpot. This was the “m-dot” era — before Ethan Marcotte coined the term &ldquo;responsive design&rdquo; — when mobile development was still in its infancy. It was built using PHP, Zend, jQuery, and Mustache.js.</p>"
+      "editorial": "<p>CBS Interactive (formerly CNET) ran a family of entertainment sites, including GameSpot, TV.com, GameFAQs, Metacritic, and Giant Bomb. I started in production, publishing the editorial team’s work, and grew into front-end engineering across every property.</p><p>The sites carried an enormous amount of writing, photography, and video, so I learned to build templates that hold up under real content. I partnered with a back-end engineer to build the division’s first mobile site for GameSpot.</p>"
     }
   ],
   "skills": {
     "expert": [
       "React",
-      "JavaScript (ES6)",
+      "JavaScript",
       "CSS",
       "HTML",
       "Design systems",
+      "Design tokens",
       "Next.js",
       "Astro",
-      "Web performance",
-      "Web standards",
-      "Git"
+      "Web performance"
     ],
     "proficient": [
       "TypeScript",
-      "Component libraries",
-      "Design tokens",
       "Accessibility",
       "Technical writing",
       "Figma",
-      "UX planning",
-      "AI-assisted development (Claude Code)",
       "UI design",
+      "UX planning",
+      "AI-assisted development",
       "<abbr title=\"Technical project management\">TPM</abbr>"
-    ],
-    "familiar": ["Tailwind"]
+    ]
   }
 }

@@ -1,0 +1,241 @@
+{
+  "surface": {
+    "page": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.sand-light}"
+    },
+    "band": {
+      "$type": "color",
+      "$value": "{color.mustard}"
+    },
+    "footer": {
+      "$type": "color",
+      "$value": "{color.night}"
+    },
+    "gallery": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.ink}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.ink-soft}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.umber}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.rust}"
+    },
+    "on-band": {
+      "$type": "color",
+      "$value": "{color.ink}"
+    },
+    "footer": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "footer-accent": {
+      "$type": "color",
+      "$value": "{color.terracotta}"
+    },
+    "footer-muted": {
+      "$type": "color",
+      "$value": "{color.stone}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{color.teal}"
+    },
+    "on-gallery": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "on-gallery-muted": {
+      "$type": "color",
+      "$value": "{color.heather}"
+    }
+  },
+  "action": {
+    "primary-bg": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "primary-text": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "secondary-border": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "secondary-text": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "primary-bg-hover": {
+      "$type": "color",
+      "$value": "{color.indigo}"
+    },
+    "primary-text-hover": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "secondary-bg-hover": {
+      "$type": "color",
+      "$value": "{color.sand-light}"
+    },
+    "secondary-text-hover": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    }
+  },
+  "border": {
+    "focus": {
+      "$type": "color",
+      "$value": "{color.teal}"
+    }
+  },
+  "stripe": {
+    "1": {
+      "$type": "color",
+      "$value": "{color.mustard}"
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{color.marigold}"
+    },
+    "3": {
+      "$type": "color",
+      "$value": "{color.orange}"
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{color.red}"
+    },
+    "5": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    }
+  },
+  "cover": {
+    "workbench": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "lindsay": {
+      "$type": "color",
+      "$value": "{color.teal}"
+    },
+    "james": {
+      "$type": "color",
+      "$value": "{color.orange}"
+    }
+  },
+  "hero": {
+    "sky": {
+      "$type": "color",
+      "$value": "{color.sand}"
+    },
+    "sun-1": {
+      "$type": "color",
+      "$value": "{color.mustard}"
+    },
+    "sun-2": {
+      "$type": "color",
+      "$value": "{color.marigold}"
+    },
+    "sun-3": {
+      "$type": "color",
+      "$value": "{color.orange}"
+    },
+    "sun-4": {
+      "$type": "color",
+      "$value": "{color.red}"
+    },
+    "plane": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "water-1": {
+      "$type": "color",
+      "$value": "{color.sky}"
+    },
+    "water-2": {
+      "$type": "color",
+      "$value": "{color.teal-light}"
+    },
+    "water-3": {
+      "$type": "color",
+      "$value": "{color.teal}"
+    },
+    "water-4": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "kelp-1": {
+      "$type": "color",
+      "$value": "{color.marigold}"
+    },
+    "kelp-2": {
+      "$type": "color",
+      "$value": "{color.ochre}"
+    },
+    "fish": {
+      "$type": "color",
+      "$value": "{color.mustard}"
+    },
+    "whale": {
+      "$type": "color",
+      "$value": "{color.slate}"
+    },
+    "whale-belly": {
+      "$type": "color",
+      "$value": "{color.mist}"
+    },
+    "whale-line": {
+      "$type": "color",
+      "$value": "{color.navy}"
+    },
+    "splash": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "poppy": {
+      "$type": "color",
+      "$value": "{color.orange}"
+    },
+    "wattle": {
+      "$type": "color",
+      "$value": "{color.mustard}"
+    },
+    "leaf": {
+      "$type": "color",
+      "$value": "{color.teal-light}"
+    },
+    "star": {
+      "$type": "color",
+      "$value": "{color.cream}"
+    },
+    "sun-offset": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "translateY on the sun group — the sun sets at dusk"
+    },
+    "star-opacity": {
+      "$type": "opacity",
+      "$value": "0"
+    }
+  }
+}

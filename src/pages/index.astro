@@ -1,97 +1,83 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import { Coffee, MountainSnow, PawPrint, Plane } from "@lucide/astro";
+import HeroSvg from "../assets/hero.svg";
+import ContactBand from "../components/ContactBand.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import Eyebrow from "../components/ui/Eyebrow";
+import HeadingGroup from "../components/ui/HeadingGroup";
+import ProjectStack from "../components/ui/ProjectStack";
+import LandingPage from "../layouts/LandingPage.astro";
+import { getSortedProjects } from "../lib/projects";
+import styles from "./index.module.css";
+
+// The first three projects, in the same order as the Work page
+const featured = (await getSortedProjects()).slice(0, 3);
 ---
 
-<Layout
-  pageTitle="Brad Azevedo | Front-end web developer"
-  pageDescription="I build the front of the front-end. San Francisco--based engineer specializing in UI architecture, design systems, and interfaces done properly."
-  class="flow prose wrapper"
+<LandingPage
+  pageTitle="Brad Azevedo · Front-end / Design engineer, San Francisco"
+  pageDescription="Front-end / Design engineer in San Francisco building interfaces with personality, class, and sass. Design systems, accessible front ends, and hand-coded CSS."
 >
-  <header class="header flow">
-    <strong class="subhead hello">Hello</strong>
-    <h1 class="headline">I’m Brad Azevedo.<br />I build web interfaces.</h1>
-  </header>
+  <Fragment slot="header">
+    <HeadingGroup class={styles.headerGroupStack}>
+      <Eyebrow class={styles.eyebrowText}>
+        <span>Brad Azevedo</span>
+        <span>Design Engineer</span>
+        <span>San Francisco</span>
+      </Eyebrow>
 
-  <p>
-    The web is a pretty cool place, but it’s becoming less personal every day.
-    I’m here to bring a sense of personality, class, and <em
-      class="class-emphasis">sass</em
-    > to an increasingly templatized world.
-  </p>
+      <h1 class="display-lg">
+        I build interfaces with personality, class, and <i>sass</i>.
+      </h1>
+    </HeadingGroup>
 
-  <aside class="an-aside flow">
-    <strong class="subhead">Powered by:</strong>
+    <p class="body-lg">
+      Former Design Systems Engineer at Gusto, and currently designing and
+      building websites for classical musicians, one stylesheet at a time.
+    </p>
 
-    <ul class="powered-by">
-      <li>Oxford commas</li>
-      <li>Dachshunds</li>
-      <li>Espresso</li>
-      <li>Airplanes</li>
-      <li>Nature</li>
+    <div class="cluster">
+      <Button>See the work</Button><Button variant="secondary">Resume</Button>
+    </div>
+  </Fragment>
+
+  <HeroSvg class={styles.heroImage} slot="image" />
+
+  <ProjectStack
+    eyebrow="Selected work"
+    heading="Systems, sites, and the docs in between."
+  >
+    {featured.map((project) => <ProjectCard project={project} />)}
+  </ProjectStack>
+
+  <aside class="flow">
+    <strong class={styles.poweredBySubhead}>Powered by:</strong>
+
+    <ul class={styles.poweredBy}>
+      <Badge as="li" class={styles.poweredByIcon} data-icon-variant="comma">
+        <span class={styles.comma} slot="icon">,</span>
+        Oxford commas
+      </Badge>
+      <Badge as="li" class={styles.poweredByIcon} data-icon-variant="dachshund">
+        <PawPrint slot="icon" />
+        Dachshunds
+      </Badge>
+      <Badge as="li" class={styles.poweredByIcon} data-icon-variant="espresso">
+        <Coffee slot="icon" />
+        Espresso
+      </Badge>
+      <Badge as="li" class={styles.poweredByIcon} data-icon-variant="airplane">
+        <Plane slot="icon" />
+        Airplanes
+      </Badge>
+      <Badge as="li" class={styles.poweredByIcon} data-icon-variant="nature">
+        <MountainSnow slot="icon" />
+        Nature
+      </Badge>
     </ul>
   </aside>
-</Layout>
 
-<style>
-  .wrapper {
-    --flow-space: var(--space-l);
-  }
-
-  .headline {
-    font-family: var(--font-display);
-    font-size: var(--text-size-step-7);
-    --flow-space: var(--space-xs);
-  }
-
-  @keyframes helloReveal {
-    from {
-      font-weight: var(--font-weight-semi-bold);
-      font-size: var(--font-size-base);
-    }
-    to {
-      font-weight: var(--font-weight-bold);
-      font-size: 2.5em;
-    }
-  }
-
-  .subhead {
-    line-height: var(--leading-flat);
-    color: var(--color-accent);
-    font-weight: var(--font-weight-semi-bold);
-    display: block;
-  }
-
-  .hello {
-    display: inline-block;
-    font-family: var(--font-Fraunces);
-    letter-spacing: -0.025em;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: helloReveal var(--transition-base) forwards;
-      animation-play-state: paused;
-      cursor: pointer;
-
-      &:hover {
-        animation-play-state: running;
-      }
-    }
-  }
-
-  .class-emphasis {
-    font-family: var(--font-display);
-  }
-
-  .powered-by {
-    --flow-space: var(--space-xs);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gutter);
-    font-size: var(--font-size-subtle);
-
-    li {
-      padding: var(--space-xs);
-      background-color: var(--color-surface);
-      border-radius: var(--radius-tight);
-    }
-  }
-</style>
+  <ContactBand />
+</LandingPage>

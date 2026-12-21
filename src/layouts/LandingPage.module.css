@@ -1,0 +1,25 @@
+.header {
+  composes: auto-grid from global;
+
+  --grid-space: calc(var(--space-gutter) * 2);
+  --stack-space: var(--space-gutter);
+}
+
+.headerContent {
+  composes: stack from global;
+  margin-block: auto;
+}
+
+.heroImage {
+  --stack-space: var(--space-1);
+
+  composes: stack from global;
+
+  svg {
+    inline-size: 100%;
+    block-size: auto;
+    display: block;
+    border-radius: var(--radius-lg);
+    overflow: clip;
+  }
+}

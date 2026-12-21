@@ -1,0 +1,177 @@
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 2fr 2fr;
+  gap: calc(var(--space-grid) * 2);
+
+  @media (width < 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.figure {
+  --stack-space: var(--space-2);
+
+  composes: stack from global;
+}
+
+.caption {
+  composes: mono-meta from global;
+}
+
+.avatar {
+  border-radius: var(--radius-md);
+  aspect-ratio: 1;
+}
+
+.aboutList {
+  composes: mono-md from global;
+  display: grid;
+  grid-template-columns: auto 1fr;
+
+  @media (width < 460px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aboutListItem {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  column-gap: calc(var(--space-grid) * 2);
+}
+
+.mouse {
+  display: none;
+
+  @media (hover: hover) {
+    display: inline-block;
+  }
+}
+
+.gallery {
+  --band-background: var(--surface-gallery);
+  --band-color: var(--text-on-gallery);
+}
+
+.list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(10rem, 22vw, 15rem); /* about 6 visible on desktop */
+  gap: var(--space-inline);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  user-select: none;
+
+  figure {
+    scroll-snap-align: start;
+  }
+
+  img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    outline-width: 2px;
+    outline-offset: -2px;
+  }
+
+  span {
+    display: block;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    img {
+      transition: outline-color var(--animation-transition-snappy);
+    }
+  }
+
+  figure:hover img,
+  button:focus-visible img {
+    outline-color: var(--color-cream);
+  }
+}
+
+.galleryCaption {
+  --stack-space: var(--space-1);
+  composes: mono-meta stack from global;
+}
+
+.count {
+  color: var(--surface-band);
+}
+
+.year {
+  color: var(--text-on-gallery-muted);
+}
+
+.photoViewer {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: min(90vw, 40rem);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity var(--animation-transition-base),
+    scale var(--animation-transition-base),
+    display var(--animation-transition-base) allow-discrete,
+    overlay var(--animation-transition-base) allow-discrete;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 80svh;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    opacity: 0;
+
+    &[data-loaded] {
+      opacity: 1;
+    }
+  }
+
+  figcaption {
+    color: var(--color-cream);
+    margin-block-start: var(--space-3);
+  }
+
+  &::backdrop {
+    background: color-mix(
+      in srgb,
+      var(--color-night, #14100d) 85%,
+      transparent
+    );
+  }
+
+  &[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition:
+      opacity var(--animation-transition-base),
+      display var(--animation-transition-base) allow-discrete,
+      overlay var(--animation-transition-base) allow-discrete;
+    scale: 1;
+  }
+}
+
+.close {
+  position: fixed;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  color: var(--color-cream);
+}
+
+/* Prevent page scrolling when photo viewer is open */
+html:has(.photoViewer[open]) {
+  overflow: hidden;
+}

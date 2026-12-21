@@ -1,0 +1,92 @@
+---
+title: This site
+eyebrow: Portfolio
+summary: How it went from placeholder to portfolio.
+order: 6
+years: "2025–2026"
+url: https://bradazevedo.com/
+hero:
+  src: ../../assets/projects/bradazevedo-home-v1.png
+  alt: "bradazevedo.com homepage v1, featuring a minimal, text-based design: large headline text, an introductory paragraph, and a header and footer with links to other pages"
+  caption: "The homepage, version one: a simple start"
+titleSuffix: a personal site case study
+description: How I rebuilt my personal site from a quick job-hunt landing page into a focused portfolio, with a new brand, real case studies, and a design token pipeline.
+card:
+  {
+    src: ../../assets/projects/bradazevedo-logo-600x450.png,
+    alt: "bradazevedo.com logo",
+  }
+facts:
+  - { label: Role, value: "Designer and developer" }
+  - {
+      label: Stack,
+      value: "Astro, MDX, Figma, Tokens Studio, Style Dictionary",
+    }
+  - { label: Status, value: "Live" }
+draft: false
+---
+
+import homeV2 from "../../assets/projects/bradazevedo-home-v2.png";
+import resumeV1 from "../../assets/projects/bradazevedo-resume-v1.png";
+
+<Figure
+  src={homeV2}
+  alt="bradazevedo.com homepage v2, with a ’70s California–style illustrated hero of the ocean, a short introduction, and featured work"
+  caption="The homepage, version two: now we’re getting somewhere"
+/>
+
+## Version one: something is better than nothing
+
+When I started looking for work again, I needed to spin something up quickly. I wanted it to feel human and representative of me, even if I didn’t have much of a visual brand yet. It was simple, mostly text, with small touches of character.
+
+The first pass was really just a resume with a (very) minimal homepage attached, plus a few things that didn’t need to be there, like a page of my favorite TV shows and podcasts that I built to practice data management in Astro. It worked for that, but it wasn’t adding value.
+
+The resume page was my favorite part: it was easy to scan, built on solid semantic markup, and had details tucked away for anyone who wanted more, which offered humans the benefit of a quick scan and agents the benefit of greater detail.
+
+<Figure
+  src={resumeV1}
+  alt="bradazevedo.com resume page v1: a single-column layout with contact links, a short summary, a timeline of roles with expandable details, project cards, a skills list with dot ratings, education, and an Outside of work section"
+  caption="The resume page, version one: everything you need to know. Or is it?"
+/>
+
+## What wasn’t working
+
+As the search went on, I noticed something fundamental. Front-end roles were drifting even further toward infrastructure, tooling, and AI integration than the last time I was on the market. The work of designing and building interfaces—the parts humans actually touch—seemed to have moved to a new role: design engineering. I looked into it, and design engineering seemed like a perfect fit.
+
+Then I noticed that applications and recruiters were asking for a portfolio, but I’d never had one because front-end engineers usually don’t need one. I added a few projects to my resume, but it wasn’t enough to tell the story.
+
+Other design engineers’ sites were primarily portfolios, with little else. Designers, it seems, write proper case studies: the brief, the decisions, the outcome. I’d made those decisions for years but never recorded them, because I’d never worked as a designer.
+
+Workbench made the gap obvious. It was some of my best work, and it isn’t public anymore, so it left a big hole in my story.
+
+## Version two: fit for purpose
+
+By then, it was clear the site wasn’t fit for purpose. People reviewing candidates move fast; they want to see the work and move on. I set a goal: a hiring manager or recruiter should get the gist of who I am and what I do in about 90 seconds.
+
+### Work first
+
+I moved projects off the resume and onto their own “Work” page, and each one got a real case study (of sorts), shaped to fit the project instead of a template. The resume went back to what it does best: being a resume.
+
+### Do more with less
+
+I cut anything that didn’t serve that 90-second goal. Adios, TV shows and podcasts! I also turned my “About me” story into a series of small modules that say as much as possible in as few words as possible. Hooray for pictures!
+
+### A brand with personality
+
+The new look is ’70s California retro: flat shapes, color blocks, and stripes, all built in CSS and SVG. Nature is a big part of my life, especially the ocean, and its influence is already visible in my collection of tattoos. It made sense for it to show up here, too.
+
+I sat down with Claude and art-directed what became the homepage hero, which set the starting point for the color palette and the personality of the whole design. I refined the typography: Fraunces keeps the headings soft and playful, and Recursive handles the body text, keeping the monospaced feel I’ve always liked in a softer form I can tune with its variable axes.
+
+## How it’s built
+
+The site is still built with Astro, with case studies written in MDX and styles in CSS Modules. Design tokens start in Figma, move through Tokens Studio, and come out of Style Dictionary as CSS custom properties for light and dark themes. JavaScript only shows up where it’s needed, so visitors aren’t downloading a framework to read a content-driven site, and I’m not managing a pile of dependencies to maintain one.
+
+## The sweet smell of pride
+
+Version one had personality in the copy, but not much of a visual brand to carry it. Finding a look that’s actually mine—and building it so it feels cohesive across every page—took the most thought and made the biggest difference. It’s finally a site I’m excited for people to see.
+
+## What’s next
+
+This whole project has been a lesson in adaptation, and I expect that to continue.
+
+During my research, I found plenty of portfolios that were more clever than usable. One hiring manager for design engineers put it well: the person reviewing your portfolio is one of your users, so design for them. Function over form, as always. These case studies are deliberately simple and short, so the work stays front and center. Time will tell whether that’s the right call, and I’ll adjust as necessary.

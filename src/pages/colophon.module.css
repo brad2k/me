@@ -1,0 +1,39 @@
+.headerGroupStack {
+  --stack-space: var(--space-1);
+}
+
+.heroImage {
+  outline-width: 0;
+}
+
+.section {
+  --stack-space: var(--space-block);
+
+  composes: stack prose from global;
+}
+
+.toolkitList {
+  composes: mono-md from global;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+
+  @media (width < 460px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toolkitListItem {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  column-gap: calc(var(--space-grid) * 2);
+}
+
+.people {
+  composes: mono-md from global;
+  columns: 2;
+
+  @media (width > 460px) {
+    columns: 3;
+  }
+}

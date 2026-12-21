@@ -1,59 +1,30 @@
 import { defineCollection } from "astro:content";
-import { file } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const podcasts = defineCollection({
-  loader: file("src/data/podcasts.json"),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    image: z.string(),
-    url: z.url(),
-    category: z.enum([
-      "Business",
-      "Entertainment",
-      "Travel",
-      "Aviation",
-      "Food",
-      "News",
-    ]),
-  }),
-});
-
-const tv = defineCollection({
-  loader: file("src/data/tv.json"),
-  schema: z.object({
-    image: z.url(),
-    title: z.string(),
-  }),
-});
-
 const projects = defineCollection({
-  loader: file("src/data/projects.json"),
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
   schema: ({ image }) =>
     z.object({
-      id: z.string(),
-      order: z.number(),
       title: z.string(),
-      url: z.string().optional(),
-      badges: z.array(z.string()),
-      summary: z.string(),
-      brief: z.string().optional(),
-      scope: z.string().optional(),
-      status: z.string().optional(),
-      repo: z.string().optional(),
-      logo: z.object({
-        image: image(),
-        alt: z.string(),
-      }),
-      images: z.array(
-        z.object({
-          image: image(),
+      eyebrow: z.string(), // e.g. "Gusto", "Freelance", "Side project"
+      years: z.string(), // "2019–2022" or "2026" (en dash, no spaces)
+      summary: z.string(), // used on the card and under the page title
+      order: z.number(), // sort order for the Work page and the pager
+      card: z.object({ src: image(), alt: z.string() }),
+      hero: z
+        .object({
+          src: image(),
           alt: z.string(),
           caption: z.string().optional(),
-        }),
-      ),
+        })
+        .optional(),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })),
+      url: z.url().optional(), // live site, if any
+      titleSuffix: z.string().optional(), // e.g. "Gusto’s design system case study" (used in page titles)
+      description: z.string().optional(), // first-person meta description, ~150 chars
+      draft: z.boolean().default(false),
     }),
 });
 
-export const collections = { podcasts, tv, projects };
+export const collections = { projects };

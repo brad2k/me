@@ -1,0 +1,585 @@
+{
+  "color": {
+    "cream": {
+      "$type": "color",
+      "$value": "#FAF8F5",
+      "$description": "Page ground, day"
+    },
+    "sand": {
+      "$type": "color",
+      "$value": "#F2E3CF",
+      "$description": "Hero sky, day"
+    },
+    "sand-light": {
+      "$type": "color",
+      "$value": "#F2E9DE",
+      "$description": "Chips, day"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#221814"
+    },
+    "ink-soft": {
+      "$type": "color",
+      "$value": "#3A2E28"
+    },
+    "umber": {
+      "$type": "color",
+      "$value": "#6B5E57",
+      "$description": "Muted text, day — 5.9:1 on cream"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#14100D",
+      "$description": "Footer"
+    },
+    "stone": {
+      "$type": "color",
+      "$value": "#CFC3BA"
+    },
+    "rust": {
+      "$type": "color",
+      "$value": "#A84A32",
+      "$description": "Accent text on light — 5.4:1 on cream"
+    },
+    "terracotta": {
+      "$type": "color",
+      "$value": "#C4614A",
+      "$description": "Accent text on dark only — fails on cream"
+    },
+    "coral": {
+      "$type": "color",
+      "$value": "#EE8A6E",
+      "$description": "Accent text, dusk — 6.4:1 on twilight"
+    },
+    "mustard": {
+      "$type": "color",
+      "$value": "#F2B33D",
+      "$description": "Shapes only on light"
+    },
+    "marigold": {
+      "$type": "color",
+      "$value": "#E8932A",
+      "$description": "Shapes only on light"
+    },
+    "orange": {
+      "$type": "color",
+      "$value": "#E06A2C",
+      "$description": "Shapes only on light"
+    },
+    "red": {
+      "$type": "color",
+      "$value": "#C8432F"
+    },
+    "brick": {
+      "$type": "color",
+      "$value": "#7E3428"
+    },
+    "ochre": {
+      "$type": "color",
+      "$value": "#C98A2B"
+    },
+    "ochre-dark": {
+      "$type": "color",
+      "$value": "#8E5A2A"
+    },
+    "amber": {
+      "$type": "color",
+      "$value": "#C9772A"
+    },
+    "sky": {
+      "$type": "color",
+      "$value": "#8FCDEB"
+    },
+    "teal-light": {
+      "$type": "color",
+      "$value": "#5BB3BE"
+    },
+    "teal": {
+      "$type": "color",
+      "$value": "#1D6F7A"
+    },
+    "teal-dusk": {
+      "$type": "color",
+      "$value": "#4A8F9A"
+    },
+    "navy": {
+      "$type": "color",
+      "$value": "#1E3148"
+    },
+    "twilight": {
+      "$type": "color",
+      "$value": "#1B2238",
+      "$description": "Page ground, dusk"
+    },
+    "twilight-raised": {
+      "$type": "color",
+      "$value": "#28304A"
+    },
+    "violet": {
+      "$type": "color",
+      "$value": "#3A2F5C"
+    },
+    "lavender": {
+      "$type": "color",
+      "$value": "#7A6A9E"
+    },
+    "periwinkle": {
+      "$type": "color",
+      "$value": "#4A5A8E"
+    },
+    "indigo": {
+      "$type": "color",
+      "$value": "#2C3B66"
+    },
+    "abyss": {
+      "$type": "color",
+      "$value": "#141B30"
+    },
+    "slate": {
+      "$type": "color",
+      "$value": "#4E6170"
+    },
+    "slate-light": {
+      "$type": "color",
+      "$value": "#6E7F96"
+    },
+    "mist": {
+      "$type": "color",
+      "$value": "#C9D3DA"
+    },
+    "haze": {
+      "$type": "color",
+      "$value": "#C9CFE0"
+    },
+    "lilac": {
+      "$type": "color",
+      "$value": "#C9C3E0"
+    },
+    "heather": {
+      "$type": "color",
+      "$value": "#B8AEC4"
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamilies",
+        "$value": "Fraunces"
+      },
+      "body": {
+        "$type": "fontFamilies",
+        "$value": "Recursive"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeights",
+        "$value": "Regular"
+      },
+      "medium": {
+        "$type": "fontWeights",
+        "$value": "Medium"
+      },
+      "semibold": {
+        "$type": "fontWeights",
+        "$value": "SemiBold"
+      },
+      "bold": {
+        "$type": "fontWeights",
+        "$value": "Bold"
+      },
+      "black": {
+        "$type": "fontWeights",
+        "$value": "ExtraBold"
+      }
+    },
+    "size": {
+      "2xs": {
+        "$type": "fontSizes",
+        "$value": "14"
+      },
+      "xs": {
+        "$type": "fontSizes",
+        "$value": "15"
+      },
+      "sm": {
+        "$type": "fontSizes",
+        "$value": "16"
+      },
+      "md": {
+        "$type": "fontSizes",
+        "$value": "17"
+      },
+      "lg": {
+        "$type": "fontSizes",
+        "$value": "20"
+      },
+      "xl": {
+        "$type": "fontSizes",
+        "$value": "24"
+      },
+      "2xl": {
+        "$type": "fontSizes",
+        "$value": "36"
+      },
+      "3xl": {
+        "$type": "fontSizes",
+        "$value": "52"
+      },
+      "4xl": {
+        "$type": "fontSizes",
+        "$value": "72"
+      }
+    },
+    "lineHeight": {
+      "none": {
+        "$type": "lineHeights",
+        "$value": "100%"
+      },
+      "snug": {
+        "$type": "lineHeights",
+        "$value": "105%"
+      },
+      "heading": {
+        "$type": "lineHeights",
+        "$value": "115%"
+      },
+      "ui": {
+        "$type": "lineHeights",
+        "$value": "140%"
+      },
+      "normal": {
+        "$type": "lineHeights",
+        "$value": "150%"
+      },
+      "relaxed": {
+        "$type": "lineHeights",
+        "$value": "160%"
+      }
+    },
+    "letterSpacing": {
+      "none": {
+        "$type": "letterSpacing",
+        "$value": "0%"
+      },
+      "tight": {
+        "$type": "letterSpacing",
+        "$value": "-1%"
+      },
+      "label": {
+        "$type": "letterSpacing",
+        "$value": "8%"
+      }
+    },
+    "textCase": {
+      "none": {
+        "$type": "textCase",
+        "$value": "none"
+      },
+      "upper": {
+        "$type": "textCase",
+        "$value": "uppercase"
+      }
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "80px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "96px"
+    },
+    "section": {
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.20}"
+    },
+    "gutter": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.8}"
+    },
+    "block": {
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.10}"
+    },
+    "grid": {
+      "$extensions": {
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.8}"
+    },
+    "stack": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.4}"
+    },
+    "inline": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false,
+        "com.figma.codeSyntax": {
+          "Web": ""
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.3}"
+    },
+    "inset": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.codeSyntax": {
+          "Web": "var(--space-inset)"
+        }
+      },
+      "$type": "spacing",
+      "$value": "{space.6}",
+      "$description": "Padding inside boxed content: panels, callouts, cards with a background. 24px."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px"
+    }
+  },
+  "size": {
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "stripe": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "stripe-gap": {
+      "$type": "dimension",
+      "$value": "5px"
+    }
+  },
+  "typography": {
+    "display": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.4xl}",
+          "lineHeight": "{font.lineHeight.none}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      }
+    },
+    "heading": {
+      "1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.3xl}",
+          "lineHeight": "{font.lineHeight.snug}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      },
+      "2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.2xl}",
+          "lineHeight": "{font.lineHeight.heading}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      },
+      "3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.xl}",
+          "lineHeight": "{font.lineHeight.heading}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.lg}",
+          "lineHeight": "{font.lineHeight.relaxed}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.md}",
+          "lineHeight": "{font.lineHeight.normal}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      }
+    },
+    "ui": {
+      "button": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.md}",
+          "lineHeight": "{font.lineHeight.none}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      }
+    },
+    "mono": {
+      "label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.xs}",
+          "lineHeight": "{font.lineHeight.ui}",
+          "letterSpacing": "{font.letterSpacing.label}",
+          "textCase": "{font.textCase.upper}"
+        }
+      },
+      "meta": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.2xs}",
+          "lineHeight": "{font.lineHeight.ui}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.sm}",
+          "lineHeight": "{font.lineHeight.ui}",
+          "letterSpacing": "{font.letterSpacing.none}"
+        }
+      }
+    }
+  },
+  "width-page": {
+    "$extensions": {
+      "com.figma.hiddenFromPublishing": false,
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.codeSyntax": {
+        "Web": ""
+      }
+    },
+    "$type": "dimension",
+    "$value": "75rem"
+  }
+}

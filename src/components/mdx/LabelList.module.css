@@ -1,0 +1,25 @@
+/* A <dl> version of the About page's label/value list */
+
+.list {
+  /* --flow-space: var(--space-block); */
+
+  composes: list from "../ui/List/List.module.css";
+  display: grid;
+  grid-template-columns: auto 1fr;
+
+  @media (width < 460px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.row {
+  composes: listItem from "../ui/List/List.module.css";
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  gap: var(--space-1) calc(var(--space-grid) * 2);
+}
+
+.label {
+  composes: mono-label text-muted from global;
+}

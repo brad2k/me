@@ -1,0 +1,69 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import ContactBand from "../components/ContactBand.astro";
+import { mdxComponents } from "../components/mdx";
+import Figure from "../components/mdx/Figure.astro";
+import LabelList from "../components/mdx/LabelList.astro";
+import ProjectPager from "../components/ProjectPager.astro";
+import Eyebrow from "../components/ui/Eyebrow";
+import HeadingGroup from "../components/ui/HeadingGroup";
+import Layout from "./Layout.astro";
+import styles from "./ProjectLayout.module.css";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, titleSuffix, eyebrow, years, summary, hero, facts, url } =
+  project.data;
+const pageTitle = `${titleSuffix ? `${title}: ${titleSuffix}` : title} · Brad Azevedo`;
+const pageDescription = project.data.description ?? summary;
+const { Content } = await render(project);
+
+const rows = [
+  ...facts,
+  ...(url
+    ? [
+        {
+          label: "Link",
+          value: new URL(url).hostname.replace(/^www\./, ""),
+          href: url,
+        },
+      ]
+    : []),
+];
+---
+
+<Layout class="prose" pageTitle={pageTitle} pageDescription={pageDescription}>
+  <article class={styles.article}>
+    <header class={styles.intro}>
+      <HeadingGroup>
+        <Eyebrow>
+          <span>Case study</span>
+          <span>{eyebrow}</span>
+          <span>{years}</span>
+        </Eyebrow>
+        <h1 class="display-lg">{title}</h1>
+      </HeadingGroup>
+
+      <p class:list={["body-lg"]}>{summary}</p>
+
+      {rows.length > 0 && <LabelList items={rows} class={styles.facts} />}
+    </header>
+
+    {
+      hero && (
+        <Figure src={hero.src} alt={hero.alt} caption={hero.caption} priority />
+      )
+    }
+
+    <div class:list={["prose", "flow", styles.body]}>
+      <Content components={mdxComponents} />
+    </div>
+  </article>
+
+  <ProjectPager currentId={project.id} />
+
+  <ContactBand />
+</Layout>

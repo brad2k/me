@@ -7,13 +7,13 @@ interface Props extends LayoutProps {}
 const { class: className, ...rest } = Astro.props;
 ---
 
-<Layout class:list={["flow", "prose", className]} {...rest}>
+<Layout class:list={["prose", className]} {...rest}>
   <slot name="head" slot="head" />
   <slot />
 </Layout>
 
 <style>
-  .page {
+  /* .page {
     --flow-space: var(--space-m);
     font-size: var(--font-size-subtle);
 
@@ -24,5 +24,5 @@ const { class: className, ...rest } = Astro.props;
     h2 {
       --flow-space: var(--space-l);
     }
-  }
+  } */
 </style>

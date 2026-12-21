@@ -1,0 +1,34 @@
+.article {
+  --stack-space: var(--page-section);
+
+  composes: stack from global;
+}
+
+.intro {
+  --stack-space: var(--space-stack);
+
+  composes: stack from global;
+}
+
+.facts {
+  margin-block-start: var(--space-stack);
+}
+
+/* Vertical rhythm for the MDX body. .flow reads --flow-space on each child. */
+.body {
+  --flow-space: var(--space-stack);
+
+  h2 {
+    --flow-space: var(--page-section);
+  }
+
+  h3 {
+    --flow-space: var(--space-block);
+  }
+
+  /* Blocks get more room than running text, including between each other */
+  /* > :is(figure, article, dl, div),
+  > :is(figure, article) + * {
+    --flow-space: var(--space-section);
+  } */
+}

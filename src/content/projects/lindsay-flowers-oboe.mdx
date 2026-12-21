@@ -1,0 +1,95 @@
+---
+title: Lindsay Flowers Oboe
+eyebrow: Freelance
+years: "2026"
+summary: A site for an oboe professor to recruit students and promote her professional services.
+order: 2
+url: https://www.lindsayflowersoboe.com/
+hero:
+  src: ../../assets/projects/lindsay-flowers-home.png
+  alt: "Lindsay Flowers homepage, with a portrait of Lindsay holding an oboe, a short introduction, and links to a biography and media page"
+  caption: "The homepage"
+titleSuffix: an oboe professor’s website case study
+description: How I designed and built a website for UW–Madison oboe professor Lindsay Flowers, from a clickable Figma prototype to design tokens and code.
+card:
+  {
+    src: ../../assets/projects/lindsay-flowers-logo-600x450.png,
+    alt: "Lindsay Flowers Oboe logo",
+  }
+facts:
+  - { label: Role, value: "Designer and developer" }
+  - { label: Client, value: "Lindsay Flowers, University of Wisconsin–Madison" }
+  - {
+      label: Scope,
+      value: "Content strategy, UX, visual design, technical SEO, build, and launch",
+    }
+  - {
+      label: Stack,
+      value: "Astro, Keystatic, Figma, Tokens Studio, Style Dictionary",
+    }
+  - { label: Status, value: "Live" }
+draft: false
+---
+
+import teaching from "../../assets/projects/lindsay-flowers-teaching.png";
+import media from "../../assets/projects/lindsay-flowers-media.png";
+import bio from "../../assets/projects/lindsay-flowers-bio.png";
+
+## The brief
+
+Lindsay Flowers teaches oboe at the University of Wisconsin–Madison. She needed a home base online: one place to recruit students, promote her private teaching, and showcase her performing and recording work. I handled it end to end, from content strategy and a Figma prototype to the Astro build and launch.
+
+## The audience
+
+The site has two audiences. Prospective students want to know who they’d be studying with, and recruiting them is part of Lindsay’s job. Then there are musicians looking for lessons, coaching, or help with reed-making. Lindsay is also one of the few people in the country who know how to service reed-making equipment, and she wanted to share what she knows.
+
+The university paid for the site, which came with strings: it had to include UW branding and legal language, and accessibility wasn’t optional.
+
+<Figure
+  src={teaching}
+  alt="Teaching page describing studio lessons, coaching, and reed-making services"
+  caption="The teaching page introduces her various professional services."
+/>
+
+## What’s on the site
+
+<CardGrid>
+  <Card title="Home">
+    A portrait, a short introduction, and room for featured content.
+  </Card>
+  <Card title="Bio">Her teaching, performing, and recording background.</Card>
+  <Card title="Media">Recordings, performances, and podcasts.</Card>
+  <Card title="Teaching">
+    Studio lessons, coaching, and reed-making services.
+  </Card>
+</CardGrid>
+
+## A classical look
+
+Lindsay didn’t have strong design opinions beyond a favorite color, so I built the palette around it and kept everything else quiet: restrained typography, plenty of breathing room, and nothing flashy. Her audience is classical musicians, so the site needed to feel at home in that world and let her work be the loudest thing on the page.
+
+<Figure
+  src={media}
+  alt="Media page listing recordings, each with album art, performers, a track list, and links to streaming services"
+  caption="The media page"
+/>
+
+## A prototype before the content
+
+Lindsay couldn’t picture the site well enough to plan what should go on it, so I skipped static mockups and built a clickable prototype in Figma that she could use like a real website. Once she could click through it, she could plan around it.
+
+<Figure
+  src={bio}
+  alt="Bio page displayed on a laptop"
+  caption="The bio page in Figma’s prototype mode helped Lindsay visualize and use the site during the design phase."
+/>
+
+## From Figma to code
+
+I built the Figma file like a small design system, with primitive and semantic color tokens and components with full states and variants. Tokens Studio exports the variables, and Style Dictionary turns them into CSS custom properties, so a change made once in Figma reaches the code without retyping values.
+
+There’s one catch: Figma doesn’t support fluid type or spacing, which I lean on for headings and page layout. Those values live in code for now, but Figma still anchors nearly every other decision.
+
+## The result
+
+The site is live, and Lindsay loves it. She updates her own content in Keystatic without waiting on me. This is version one: now that she can see what the site does for her, we plan to grow the content with her.

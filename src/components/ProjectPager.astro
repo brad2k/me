@@ -1,0 +1,35 @@
+---
+import { getSortedProjects } from "../lib/projects";
+import styles from "./ProjectPager.module.css";
+
+interface Props {
+  currentId: string;
+}
+
+const { currentId } = Astro.props;
+
+const projects = await getSortedProjects();
+const index = projects.findIndex(({ id }) => id === currentId);
+// Wraps from the last project to the first. With only one, there is no "next".
+const next =
+  projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
+---
+
+<nav aria-label="More projects" class={styles.pager}>
+  <a href="/work/" class={styles.link}>
+    <span class="mono-label text-muted">
+      <span aria-hidden="true">←</span> All work
+    </span>
+    <span class:list={["heading-3", styles.title]}>Projects</span>
+  </a>
+  {
+    next && (
+      <a href={`/work/${next.id}/`} class={styles.next}>
+        <span class="mono-label text-muted">
+          Next project <span aria-hidden="true">→</span>
+        </span>
+        <span class:list={["heading-3", styles.title]}>{next.data.title}</span>
+      </a>
+    )
+  }
+</nav>

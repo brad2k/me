@@ -1,0 +1,35 @@
+.button {
+  composes: ui-button from global;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--button-border-color, transparent);
+  background-color: var(--button-background);
+  color: var(--button-text);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-touch-target);
+  padding: var(--space-4) var(--space-5);
+
+  &:hover {
+    background-color: var(--button-background-hover);
+    color: var(--button-text-hover);
+  }
+
+  &[data-variant="primary"] {
+    --button-background: var(--action-primary-bg);
+    --button-text: var(--action-primary-text);
+    --button-background-hover: var(--action-primary-bg-hover);
+    --button-text-hover: var(--action-primary-text-hover);
+  }
+
+  &[data-variant="secondary"] {
+    --button-background: transparent;
+    --button-text: var(--action-secondary-text);
+    --button-border-color: var(--action-secondary-border);
+    --button-background-hover: var(--action-secondary-bg-hover);
+    --button-text-hover: var(--action-secondary-text-hover);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}

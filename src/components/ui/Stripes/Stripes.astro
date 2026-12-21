@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import styles from "./Stripes.module.css";
+
+interface Props extends HTMLAttributes<"hr"> {
+  variant?: "primary" | "footer";
+}
+
+const { variant = "primary" } = Astro.props;
+---
+
+<hr class={styles.stripes} data-variant={variant} />
